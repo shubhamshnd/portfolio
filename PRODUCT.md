@@ -38,7 +38,7 @@ Goal: a port or terminal role abroad (UAE, Saudi Arabia, Qatar, Oman, Singapore,
   - hero: the lead, role and proof line, open-to line, Email / Résumé / LinkedIn, four KPIs
   - Experience: short intro, the three roles with dates, the sites his systems run at; Education and a "Hiring from outside India" box beside it
   - three case studies (problem, what I did, impact), work as a card grid (12), three LinkedIn recommendations, skills, contact
-  - The 3D terminal and the ports-with-tonnage list were removed in Dec 2026: slow on phones and they pushed the proof below the fold. Both are in git history (tag `backup/pre-rewrite-2026-12-12`).
+  - The 3D terminal and the ports-with-tonnage list were removed in Dec 2026: slow on phones and they pushed the proof below the fold. Both are in git history (branch `backup-pre-rewrite-2026-12-12`).
 - Some Indian mobile networks block *.vercel.app, so the custom domain is the address to share.
 
 ## Capabilities and Constraints
