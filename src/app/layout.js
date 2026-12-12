@@ -7,8 +7,8 @@ const sans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' })
 
 const description =
-  'Shubham Shinde: port operations and digital transformation at JSW Infrastructure, India. Berth planning, port ERP for dry and liquid bulk, SAP and GST integration, live operations dashboards and AI across seven port sites, with 30+ processes automated. Open to port and terminal roles in the UAE, Saudi Arabia, Qatar, Oman, Singapore and Europe.'
-const title = 'Shubham Shinde · Port Operations & Digital Transformation · JSW Infrastructure'
+  'Shubham Shinde, Digital Solutions Engineer at JSW Infrastructure. Built an in-house port ERP with SAP and GST integration, live operations dashboards and an LLM operations assistant, running at seven port sites. Open to solutions, data and AI engineering roles in ports, logistics and supply chain.'
+const title = 'Shubham Shinde · Digital Solutions Engineer · Ports & Logistics'
 
 export const metadata = {
   metadataBase: new URL(SITE),

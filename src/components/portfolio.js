@@ -2,15 +2,11 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import dynamic from 'next/dynamic'
 import { track } from '@vercel/analytics'
-import { profile, zones, abroad, journey, network, projects, capabilities, tech, cases, testimonials } from '@/data/site'
-
-// three.js only loads in the browser, after the first paint.
-const Terminal = dynamic(() => import('@/components/terminal'), { ssr: false })
+import { profile, experience, sites, abroad, projects, capabilities, tech, cases, testimonials } from '@/data/site'
 
 const NAV = [
-  { id: 'terminal', label: 'Terminal' },
+  { id: 'experience', label: 'Experience' },
   { id: 'cases', label: 'Cases' },
   { id: 'work', label: 'Work' },
   { id: 'words', label: 'References' },
@@ -18,7 +14,7 @@ const NAV = [
 ]
 
 const isVideo = (src) => /\.(mp4|webm)$/i.test(src)
-const AREAS = ['All', 'AI', 'Data', 'IoT/OT', 'ERP', 'Apps']
+const AREAS = ['All', 'AI', 'Data', 'ERP', 'IoT/OT', 'Apps']
 const hasArea = (p, area) => area === 'All' || p.areas?.includes(area)
 
 // Runs a DOM update inside a View Transition when the browser has it.
@@ -191,11 +187,8 @@ function Stack({ items }) {
 }
 
 const CASE_PARTS = [
-  ['situation', 'Situation'],
-  ['diagnosis', 'What I found'],
-  ['options', 'Options'],
-  ['recommendation', 'Recommendation'],
-  ['rollout', 'Rollout'],
+  ['problem', 'Problem'],
+  ['decision', 'What I did'],
 ]
 
 // A flagship project written as an engagement: situation to impact.
@@ -256,84 +249,6 @@ function CopyEmail() {
 
 
 const byId = (id) => projects.find((p) => p.id === id)
-
-// The 3D terminal with its zone buttons; the panel lists what I built for the picked zone.
-function TerminalSection({ onOpen }) {
-  const [zone, setZone] = useState(null)
-  const z = zones.find((x) => x.id === zone)
-  const pick = (id) => {
-    setZone(id)
-    if (id) track('Zone opened', { zone: id })
-  }
-  return (
-    <section id="terminal" data-nav="terminal" className="scroll-mt-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 className="label">A terminal, system by system</h2>
-        <p className="max-w-prose text-head">
-          Every system I've built has a place in the port. Pick a zone to see what runs there.
-          <span className="max-sm:hidden"> Drag to look around.</span>
-        </p>
-      </div>
-      <div className="relative mt-6 h-[54vh] min-h-[360px] w-full border-y border-line bg-[radial-gradient(ellipse_at_center,rgb(var(--panel))_0%,rgb(var(--bg))_70%)] sm:h-[72vh]">
-        <Terminal active={zone} onSelect={pick} />
-        {z && (
-          <div className="fade absolute bottom-3 right-3 top-3 z-10 hidden w-[380px] overflow-y-auto rounded-lg border border-line bg-bg/92 p-5 backdrop-blur md:block">
-            <ZoneBody z={z} onOpen={onOpen} onClose={() => pick(null)} />
-          </div>
-        )}
-      </div>
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Terminal zones">
-          {zones.map((x, i) => (
-            <button
-              key={x.id}
-              onClick={() => pick(zone === x.id ? null : x.id)}
-              aria-pressed={zone === x.id}
-              className={`min-h-11 shrink-0 rounded-full border px-4 text-sm ${zone === x.id ? 'border-accent bg-accent text-bg' : 'border-line text-head hover:border-accent'}`}
-            >
-              <span className="font-mono text-xs opacity-70">{i + 1}</span> {x.name}
-            </button>
-          ))}
-        </div>
-        {/* Phones and tablets: the zone panel sits under the scene instead of over it. */}
-        {z && (
-          <div className="fade mt-4 rounded-lg border border-line bg-panel p-5 md:hidden">
-            <ZoneBody z={z} onOpen={onOpen} onClose={() => pick(null)} />
-          </div>
-        )}
-      </div>
-    </section>
-  )
-}
-
-function ZoneBody({ z, onOpen, onClose }) {
-  return (
-    <>
-      <div className="flex items-start justify-between gap-3">
-        <h3 className="text-lg font-semibold text-head">{z.name}</h3>
-        <button onClick={onClose} className="min-h-11 shrink-0 font-mono text-xs text-ink hover:text-accent" aria-label="Back to the whole terminal">
-          ✕
-        </button>
-      </div>
-      <p className="mt-2 text-sm leading-relaxed">{z.text}</p>
-      <ul className="mt-4 space-y-3">
-        {z.projects.map(byId).filter(Boolean).map((p) => (
-          <li key={p.id} className="border-t border-line pt-3">
-            <p className="font-medium text-head">{p.name}</p>
-            <p className="mt-1 line-clamp-3 text-sm leading-relaxed">{p.summary}</p>
-            <Stats items={p.stats} />
-            <Sites items={p.sites} />
-            {p.media.length > 0 && (
-              <button onClick={() => onOpen(p)} className="mt-1 min-h-11 font-mono text-xs uppercase tracking-widest text-accent hover:underline">
-                View screens →
-              </button>
-            )}
-          </li>
-        ))}
-      </ul>
-    </>
-  )
-}
 
 // Work: every project as a card with its first screen, filtered by area.
 function Work({ onOpen }) {
@@ -473,7 +388,7 @@ export default function Portfolio() {
           </h1>
           <p className="mt-4 max-w-4xl text-4xl font-bold leading-[1.08] tracking-tight text-head sm:text-6xl">{profile.lead}</p>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed">
-            {profile.role} at {profile.company}. {profile.domains}.
+            {profile.role} at {profile.company}. {profile.summary}
           </p>
           <p className="mt-5 max-w-2xl border-l-2 border-accent pl-4 text-head">{profile.openTo}</p>
           <div className="mt-8">
@@ -489,32 +404,37 @@ export default function Portfolio() {
           </dl>
         </section>
 
-        <TerminalSection onOpen={openProject} />
-
-        <section id="profile" data-nav="terminal" className={`${wrap} mt-24 grid gap-12 lg:grid-cols-[1.2fr_1fr]`}>
+        <section id="experience" data-nav="experience" className={`${wrap} mt-16 grid scroll-mt-20 gap-12 lg:grid-cols-[1.2fr_1fr]`}>
           <div>
-            <h2 className="label">About</h2>
+            <h2 className="label">Experience</h2>
             {profile.intro.map((t) => (
               <p key={t} className="mb-5 max-w-prose leading-relaxed">
                 {t}
               </p>
             ))}
-            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 font-mono text-xs">
-              {[
-                ['Now', `${profile.role}, ${profile.company}`],
-                ['Studying', profile.education],
-                ['Experience', profile.experience],
-                ['Based in', profile.location],
-              ].map(([k, v]) => (
-                <div key={k}>
-                  <dt className="uppercase tracking-widest text-ink">{k}</dt>
-                  <dd className="mt-1 text-head">{v}</dd>
-                </div>
+            <ol className="mt-8 space-y-6 border-l border-line pl-5">
+              {experience.map((r) => (
+                <li key={r.role}>
+                  <p className="font-mono text-xs uppercase tracking-widest text-accent">{r.when}</p>
+                  <h3 className="mt-1 font-semibold text-head">{r.role}</h3>
+                  <p className="text-sm">{r.org}</p>
+                  <p className="mt-2 max-w-prose text-sm leading-relaxed">{r.text}</p>
+                </li>
               ))}
-            </dl>
+            </ol>
+            <p className="mt-6 font-mono text-xs leading-relaxed text-ink">Systems live at: {sites.join(' · ')}</p>
+          </div>
+          <div className="space-y-6">
+          <div className="rounded-lg border border-line bg-panel p-6">
+            <h2 className="font-mono text-xs uppercase tracking-widest text-accent">Education</h2>
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-head">
+              {profile.education.map((e) => (
+                <li key={e}>{e}</li>
+              ))}
+            </ul>
           </div>
           <div id="abroad" className="rounded-lg border border-accent/40 bg-panel p-6">
-            <h2 className="font-mono text-xs uppercase tracking-widest text-accent">For hiring teams outside India</h2>
+            <h2 className="font-mono text-xs uppercase tracking-widest text-accent">Hiring from outside India</h2>
             <dl className="mt-5 space-y-4 text-sm leading-relaxed">
               {abroad.map(([k, v]) => (
                 <div key={k}>
@@ -524,48 +444,20 @@ export default function Portfolio() {
               ))}
             </dl>
           </div>
-        </section>
-
-        <section id="ports" data-nav="terminal" className={`${wrap} mt-24`}>
-          <h2 className="label">Ports I've worked at</h2>
-          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {journey.map((p, n) => (
-              <li key={p.id} className="rounded-lg border border-line p-5">
-                <p className="font-mono text-xs text-accent">
-                  {String(n + 1).padStart(2, '0')}
-                  {p.when && ` · ${p.when}`}
-                </p>
-                <h3 className="mt-2 font-semibold text-head">{p.port}</h3>
-                <p className="text-sm">{p.place}</p>
-                <p className="mt-3 font-mono text-xs text-ink">{p.facts.join(' · ')}</p>
-                <p className="mt-3 text-sm text-head">
-                  {projects
-                    .filter((x) => x.ports?.includes(p.id))
-                    .map((x) => x.name)
-                    .join(', ')}
-                </p>
-              </li>
-            ))}
-            <li className="rounded-lg border border-line p-5">
-              <p className="font-mono text-xs text-accent">{String(journey.length + 1).padStart(2, '0')} · Network</p>
-              <h3 className="mt-2 font-semibold text-head">JSW Infrastructure</h3>
-              <p className="text-sm">Port concessions across India, plus Fujairah and Dibba in the UAE.</p>
-              <p className="mt-3 font-mono text-xs text-ink">{network.map((x) => x.name).join(' · ')}</p>
-            </li>
-          </ol>
+          </div>
         </section>
 
         <section id="cases" data-nav="cases" className={`${wrap} mt-28 scroll-mt-20`}>
           <h2 className="label">Case studies</h2>
-          <div className="grid items-start gap-4 lg:grid-cols-2">
-            {cases.slice(0, 4).map((c, i) => (
+          <div className="grid items-start gap-4 lg:grid-cols-3">
+            {cases.map((c, i) => (
               <CaseStudy key={c.project} c={c} open={i === 0} onOpen={openProject} />
             ))}
           </div>
         </section>
 
         <section id="work" data-nav="work" className={`${wrap} mt-28 scroll-mt-20`}>
-          <h2 className="label">All work</h2>
+          <h2 className="label">Work</h2>
           <Work onOpen={openProject} />
         </section>
 
@@ -590,14 +482,13 @@ export default function Portfolio() {
 
         <section id="skills" data-nav="words" className={`${wrap} mt-20`}>
           <h2 className="label">Skills</h2>
-          <p className="max-w-4xl text-sm leading-relaxed text-head">{capabilities.Advisory.join(' · ')}</p>
-          <p className="mt-3 max-w-4xl font-mono text-xs leading-relaxed">{tech.map(([n]) => n).join(' · ')}</p>
+          <p className="max-w-4xl font-mono text-sm leading-relaxed text-head">{tech.join(' · ')}</p>
+          <p className="mt-3 max-w-4xl text-sm leading-relaxed">{capabilities.join(' · ')}</p>
         </section>
 
         <section id="contact" data-nav="contact" className={`${wrap} mt-28 scroll-mt-20 pb-28`}>
           <h2 className="label">Contact</h2>
-          <p className="max-w-3xl text-3xl font-medium leading-snug text-head">Hiring for a port or terminal? Email is the quickest way to reach me. I reply within a day or two.</p>
-          <p className="mt-4 max-w-2xl">{profile.openTo}</p>
+          <p className="max-w-3xl text-3xl font-medium leading-snug text-head">Email is the quickest way to reach me. I reply within a day or two.</p>
           <div className="mt-8">
             <Actions from="contact" />
           </div>
