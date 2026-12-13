@@ -1,0 +1,199 @@
+"""Builds the résumé as an ATS-safe Word file: one column, no tables, text boxes,
+headers, footers or images, standard section headings, contact details in the body.
+
+  python3 resume/build_resume.py                 -> public/Shubham_Shinde_Resume.docx (no phone, for the site)
+  python3 resume/build_resume.py --phone "+91 …" out.docx   -> private copy with a phone number
+
+Then make the PDF and the PNG that /resume shows:
+  soffice --headless --convert-to pdf --outdir public public/Shubham_Shinde_Resume.docx
+  pdftoppm -png -r 150 -singlefile public/Shubham_Shinde_Resume.pdf public/shubham_resume
+Keep it to one page.
+"""
+import argparse
+
+from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
+from docx.oxml.ns import qn
+from docx.oxml import OxmlElement
+from docx.shared import Pt, Inches, RGBColor
+
+NAME = 'Shubham Shinde'
+TITLE = 'Digital Solutions Engineer | Ports & Logistics | Data Engineering, Automation, Applied AI'
+CONTACT = ['Navi Mumbai', 'shubhamshindesunil.work@gmail.com', 'linkedin.com/in/shubham-shnd', 'github.com/shubhamshnd', 'shubhamshnd.in']
+
+SUMMARY = (
+    'Engineer with 3+ years building production systems for port operations at JSW Infrastructure, '
+    "India's second-largest private port operator. Replaced a licensed port system with an in-house port ERP "
+    '(Python, PostgreSQL, SAP and GST integration), automated 90+ reports and 30+ processes, and shipped an LLM '
+    'operations assistant with text-to-SQL. Systems run at seven port sites. Promoted twice in three years. '
+    'Takes work from requirements and business case through build and multi-site rollout.'
+)
+
+EXPERIENCE = [
+    ('Deputy Manager, Digital Solutions Engineer', 'JSW Infrastructure, Navi Mumbai', 'Oct 2026 – Present', [
+        'Own PortBird, the in-house port ERP running the dry bulk port at Dharamtar and the JNPA liquid terminal.',
+        'Built barge and mother-vessel (MBC) arrival prediction for berth planning at Dharamtar, so berthing sequence and cargo priorities are set before arrival.',
+        'Built a live operations view of every JSW Infrastructure port: discharge, berths, cargo mix, delays, tides and barge fleet, defined the same way for each site.',
+    ]),
+    ('Assistant Manager, Digital Solutions Engineer', 'JSW Infrastructure, Navi Mumbai', 'Aug 2024 – Oct 2026', [
+        'Ran the build-versus-buy evaluation and replaced a licensed port system with PortBird: vessel calls, barge and MBC operations, berth planning, services and invoicing; no licence or annual maintenance fee. Rebuilt it for liquid bulk (multi-parcel tanker calls, pipeline and tank-farm allocation, hourly pumping logs, NOR and laytime).',
+        'Integrated invoicing with SAP and the GST e-invoice portal so invoices post without re-entry; Microsoft Entra ID sign-in and role-based access control.',
+        'Automated 90+ daily progress and MIS reports (50+ Dharamtar, 40+ JNPA) with Python pipelines, removing about 7,500 hours of manual reporting a year.',
+        'Built a data acquisition API from PostgreSQL to Azure Data Lake landing zones feeding the Databricks medallion (bronze) layer, owning schema and data-quality checks.',
+        'Built and rolled out the Digital Logbook (EAV data model, approval workflows, RBAC; 30+ processes digitized) and a live Headcount Dashboard on punch-in data to seven sites.',
+        'Shipped an LLM assistant with retrieval and text-to-SQL that answers cargo, equipment and delay questions with the SQL behind each number, and a Monte Carlo throughput forecast (P10–P90).',
+        'Built energy monitoring from Moxa gateways and Siemens S7 PLCs, streamed through Kafka and Spark into PostgreSQL.',
+        'Led requirements workshops with operations, finance and HSE teams across three sites; wrote the BRDs, solution designs and rollout plans.',
+    ]),
+    ('Graduate Engineer Trainee', 'JSW Dharamtar Port, Raigad', 'Aug 2023 – Aug 2024', [
+        'Built a weighbridge management system reading weights over serial (PySerial) for 500–800 truck transactions a month at Dharamtar and South West Port.',
+        'Replaced paper gate passes with online approvals, QR stickers and a Flutter app for security; built YOLO and ANPR (ONNX) speed detection for port roads.',
+        'Selected for the GET Excellence Program at MDI Gurgaon (2024).',
+    ]),
+]
+
+SKILLS = [
+    ('Languages and data', 'Python, SQL, PostgreSQL, Pandas, ETL/ELT pipelines, REST APIs, data modelling'),
+    ('Cloud and platforms', 'Microsoft Azure (Data Lake Storage, Entra ID), Databricks, Delta Lake, Kafka, Spark'),
+    ('AI and ML', 'LLMs, RAG, text-to-SQL, agentic AI, MCP, Hugging Face, YOLO, ONNX, forecasting, Monte Carlo simulation'),
+    ('Integration and OT', 'SAP, GST e-invoice API, Siemens S7 PLC, Moxa gateways, serial devices'),
+    ('Apps', 'Django, Flask, Next.js, Flutter, Electron, Git'),
+    ('Delivery', 'Requirements and BRDs, process mapping, build versus buy, multi-site rollout, data governance and RBAC'),
+]
+
+EDUCATION = [
+    ('PGPM (MBA), IIM Mumbai, weekend programme', 'Jul 2026 – Jul 2028 (expected)',
+     'Capstone: agentic AI for supply-chain decision support with a RAG pipeline over enterprise data.'),
+    ('B.E. Computer Engineering, Ramrao Adik Institute of Technology, Navi Mumbai', '2019 – 2023',
+     'CGPA 8.1. Grand Finalist, Smart India Hackathon 2023.'),
+]
+
+CERTS = 'Anthropic: Model Context Protocol, Claude Code in Action, Building with the Claude API (2025). Hugging Face: AI Agents (2025).'
+
+FONT = 'Calibri'
+ACCENT = RGBColor(0x0F, 0x3D, 0x5C)
+
+
+def tight(p, before=0, after=0, line=1.0):
+    pf = p.paragraph_format
+    pf.space_before = Pt(before)
+    pf.space_after = Pt(after)
+    pf.line_spacing = line
+
+
+def run(p, text, size=10, bold=False, color=None, italic=False):
+    r = p.add_run(text)
+    r.font.name = FONT
+    r._element.rPr.rFonts.set(qn('w:eastAsia'), FONT)
+    r.font.size = Pt(size)
+    r.bold = bold
+    r.italic = italic
+    if color:
+        r.font.color.rgb = color
+    return r
+
+
+def rule(p):
+    # A bottom border on the heading paragraph: a line, not a shape, so parsers ignore it.
+    pPr = p._p.get_or_add_pPr()
+    bdr = OxmlElement('w:pBdr')
+    b = OxmlElement('w:bottom')
+    for k, v in (('val', 'single'), ('sz', '6'), ('space', '1'), ('color', '9AA7B0')):
+        b.set(qn(f'w:{k}'), v)
+    bdr.append(b)
+    pPr.append(bdr)
+
+
+def heading(doc, text):
+    p = doc.add_paragraph()
+    tight(p, before=7, after=2)
+    run(p, text.upper(), size=10.5, bold=True, color=ACCENT)
+    rule(p)
+
+
+def right_tab(p, width):
+    p.paragraph_format.tab_stops.add_tab_stop(width, WD_TAB_ALIGNMENT.RIGHT)
+
+
+def bullet(doc, text):
+    p = doc.add_paragraph(style='List Bullet')
+    tight(p, after=1, line=1.0)
+    p.paragraph_format.left_indent = Inches(0.2)
+    p.paragraph_format.first_line_indent = Inches(-0.14)
+    run(p, text, size=9.8)
+
+
+def build(phone, out):
+    doc = Document()
+    s = doc.sections[0]
+    s.page_height, s.page_width = Inches(11.69), Inches(8.27)  # A4
+    s.left_margin = s.right_margin = Inches(0.6)
+    s.top_margin = s.bottom_margin = Inches(0.45)
+    width = s.page_width - s.left_margin - s.right_margin
+
+    normal = doc.styles['Normal']
+    normal.font.name = FONT
+    normal.font.size = Pt(10)
+
+    doc.core_properties.title = f'{NAME} Résumé'
+    doc.core_properties.author = NAME
+
+    p = doc.add_paragraph()
+    tight(p)
+    run(p, NAME, size=20, bold=True)
+    p = doc.add_paragraph()
+    tight(p, after=1)
+    run(p, TITLE, size=10.5, bold=True, color=ACCENT)
+    p = doc.add_paragraph()
+    tight(p, after=2)
+    run(p, ' | '.join(CONTACT[:1] + ([phone] if phone else []) + CONTACT[1:]), size=8.8)
+
+    heading(doc, 'Summary')
+    p = doc.add_paragraph()
+    tight(p, after=1)
+    run(p, SUMMARY, size=9.8)
+
+    heading(doc, 'Experience')
+    for role, org, when, items in EXPERIENCE:
+        p = doc.add_paragraph()
+        tight(p, before=3)
+        right_tab(p, width)
+        run(p, role, size=10.2, bold=True)
+        run(p, f', {org}', size=10)
+        run(p, f'\t{when}', size=9.8)
+        for it in items:
+            bullet(doc, it)
+
+    heading(doc, 'Skills')
+    for k, v in SKILLS:
+        p = doc.add_paragraph()
+        tight(p, after=1)
+        run(p, f'{k}: ', size=9.8, bold=True)
+        run(p, v, size=9.8)
+
+    heading(doc, 'Education')
+    for school, when, note in EDUCATION:
+        p = doc.add_paragraph()
+        tight(p, before=1)
+        right_tab(p, width)
+        run(p, school, size=10, bold=True)
+        run(p, f'\t{when}', size=9.8)
+        p = doc.add_paragraph()
+        tight(p, after=1)
+        run(p, note, size=9.8)
+
+    heading(doc, 'Certifications')
+    p = doc.add_paragraph()
+    tight(p)
+    run(p, CERTS, size=9.8)
+
+    doc.save(out)
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--phone', default='')
+    ap.add_argument('out', nargs='?', default='public/Shubham_Shinde_Resume.docx')
+    a = ap.parse_args()
+    build(a.phone, a.out)
+    print(a.out)
