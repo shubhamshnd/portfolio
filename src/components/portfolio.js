@@ -6,10 +6,10 @@ import { track } from '@vercel/analytics'
 import { profile, experience, sites, abroad, projects, capabilities, tech, cases, testimonials } from '@/data/site'
 
 const NAV = [
-  { id: 'experience', label: 'Experience' },
   { id: 'cases', label: 'Cases' },
-  { id: 'work', label: 'Work' },
   { id: 'words', label: 'References' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'work', label: 'Work' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -187,7 +187,7 @@ function Stack({ items }) {
 }
 
 const CASE_PARTS = [
-  ['problem', 'Problem'],
+  ['problem', 'Situation'],
   ['decision', 'What I did'],
 ]
 
@@ -211,7 +211,7 @@ function CaseStudy({ c, open, onOpen }) {
           </div>
         ))}
         <div>
-          <dt className="font-mono text-xs uppercase tracking-widest text-head">Impact</dt>
+          <dt className="font-mono text-xs uppercase tracking-widest text-head">Result</dt>
           <dd>
             <ul className="mt-1 space-y-1 text-accent">
               {c.impact.map((x) => (
@@ -251,9 +251,15 @@ function CopyEmail() {
 const byId = (id) => projects.find((p) => p.id === id)
 
 // Work: every project as a card with its first screen, filtered by area.
+// Unfiltered, the first FIRST_CARDS show until "Show all", which keeps the page short on a phone.
+const FIRST_CARDS = 6
+
 function Work({ onOpen }) {
   const [area, setArea] = useState('All')
-  const shown = projects.filter((p) => hasArea(p, area))
+  const [all, setAll] = useState(false)
+  const matching = projects.filter((p) => hasArea(p, area))
+  const cut = area === 'All' && !all && matching.length > FIRST_CARDS
+  const shown = cut ? matching.slice(0, FIRST_CARDS) : matching
   return (
     <>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Filter work">
@@ -269,7 +275,7 @@ function Work({ onOpen }) {
         ))}
       </div>
       <p className="mt-4 font-mono text-xs text-ink" aria-live="polite">
-        {area === 'All' ? `${projects.length} projects` : `${shown.length} of ${projects.length} projects in ${area}`}
+        {area === 'All' ? `${projects.length} projects` : `${matching.length} of ${projects.length} projects in ${area}`}
       </p>
       <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((p) => (
@@ -289,6 +295,14 @@ function Work({ onOpen }) {
           </li>
         ))}
       </ul>
+      {cut && (
+        <button
+          onClick={() => (setAll(true), track('Show all projects'))}
+          className="mt-5 min-h-11 rounded-md border border-line px-5 font-mono text-xs uppercase tracking-widest text-head hover:border-accent"
+        >
+          Show all {projects.length} projects
+        </button>
+      )}
     </>
   )
 }
@@ -311,9 +325,48 @@ function Actions({ from }) {
   )
 }
 
+// On phones: Email, LinkedIn and Résumé in a bar at the bottom of the screen, once the hero buttons
+// have scrolled away and until the contact section is in view, so a contact is always one tap away.
+function PhoneBar({ show }) {
+  const cls = 'inline-flex min-h-11 flex-1 items-center justify-center rounded-md text-sm font-medium'
+  return (
+    <div
+      inert={!show}
+      className={`fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur transition-transform duration-200 md:hidden ${show ? 'translate-y-0' : 'translate-y-full'}`}
+    >
+      <div className="flex gap-2">
+        <a href={`mailto:${profile.email}`} onClick={() => track('Email clicked', { from: 'phone bar' })} className={`${cls} bg-accent text-bg`}>
+          Email me
+        </a>
+        <a href={profile.links[0].href} target="_blank" rel="noreferrer" onClick={() => track('LinkedIn opened', { from: 'phone bar' })} className={`${cls} border border-line text-head`}>
+          LinkedIn ↗
+        </a>
+        <a href="/resume" target="_blank" rel="noreferrer" onClick={() => track('Résumé opened', { from: 'phone bar' })} className={`${cls} border border-line text-head`}>
+          Résumé ↗
+        </a>
+      </div>
+    </div>
+  )
+}
+
 export default function Portfolio() {
   const [nav, setNav] = useState(null)
   const [open, setOpen] = useState(null)
+  const [bar, setBar] = useState(false)
+  const heroActions = useRef(null)
+  const contact = useRef(null)
+
+  // The phone bar shows while neither the hero buttons nor the contact section is on screen.
+  useEffect(() => {
+    const inView = new Map()
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => inView.set(e.target, e.isIntersecting))
+      setBar(![...inView.values()].some(Boolean))
+    })
+    io.observe(heroActions.current)
+    io.observe(contact.current)
+    return () => io.disconnect()
+  }, [])
 
   // The section crossing the middle of the screen lights its nav link. Each section is counted once per visit.
   useEffect(() => {
@@ -342,7 +395,11 @@ export default function Portfolio() {
     const go = () => {
       const id = decodeURIComponent(location.hash.slice(1))
       const el = id && document.getElementById(id)
-      if (!el) return
+      if (!el) {
+        const p = id && byId(id)
+        if (p?.media.length) setOpen(p)
+        return
+      }
       if (el.tagName === 'DETAILS') el.open = true
       el.scrollIntoView({ block: 'start' })
       track('Share link opened', { id })
@@ -391,7 +448,7 @@ export default function Portfolio() {
             {profile.role} at {profile.company}. {profile.summary}
           </p>
           <p className="mt-5 max-w-2xl border-l-2 border-accent pl-4 text-head">{profile.openTo}</p>
-          <div className="mt-8">
+          <div ref={heroActions} className="mt-8">
             <Actions from="hero" />
           </div>
           <dl className="mt-12 grid grid-cols-2 gap-6 border-y border-line py-6 lg:grid-cols-4">
@@ -404,7 +461,35 @@ export default function Portfolio() {
           </dl>
         </section>
 
-        <section id="experience" data-nav="experience" className={`${wrap} mt-16 grid scroll-mt-20 gap-12 lg:grid-cols-[1.2fr_1fr]`}>
+        <section id="cases" data-nav="cases" className={`${wrap} mt-16 scroll-mt-20`}>
+          <h2 className="label">Case studies</h2>
+          <div className="grid items-start gap-4 lg:grid-cols-3">
+            {cases.map((c, i) => (
+              <CaseStudy key={c.project} c={c} open={i === 0} onOpen={openProject} />
+            ))}
+          </div>
+        </section>
+
+        <section id="words" data-nav="words" className={`${wrap} mt-28 scroll-mt-20`}>
+          <h2 className="label">What people say</h2>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {testimonials.map((t, i) => (
+              <figure key={t.name} className={`reveal flex flex-col rounded-lg border border-line bg-panel p-5 ${i === 0 ? 'sm:col-span-2' : ''}`}>
+                <blockquote className={`flex-1 leading-relaxed text-head ${i === 0 ? 'text-lg' : 'text-sm'}`}>
+                  <span className="mr-1 font-mono text-accent" aria-hidden="true">“</span>
+                  {t.quote}
+                </blockquote>
+                <figcaption className="mt-4 border-t border-line pt-3">
+                  <p className="font-medium text-head">{t.name}</p>
+                  <p className="text-xs">{t.title}</p>
+                  <p className="mt-1 font-mono text-xs text-ink">{t.note} · via LinkedIn</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <section id="experience" data-nav="experience" className={`${wrap} mt-28 grid scroll-mt-20 gap-12 lg:grid-cols-[1.2fr_1fr]`}>
           <div>
             <h2 className="label">Experience</h2>
             {profile.intro.map((t) => (
@@ -433,69 +518,45 @@ export default function Portfolio() {
               ))}
             </ul>
           </div>
-          <div id="abroad" className="rounded-lg border border-accent/40 bg-panel p-6">
-            <h2 className="font-mono text-xs uppercase tracking-widest text-accent">Hiring from outside India</h2>
-            <dl className="mt-5 space-y-4 text-sm leading-relaxed">
-              {abroad.map(([k, v]) => (
-                <div key={k}>
-                  <dt className="font-mono text-xs uppercase tracking-widest text-head">{k}</dt>
-                  <dd className="mt-1">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
           </div>
         </section>
 
-        <section id="cases" data-nav="cases" className={`${wrap} mt-28 scroll-mt-20`}>
-          <h2 className="label">Case studies</h2>
-          <div className="grid items-start gap-4 lg:grid-cols-3">
-            {cases.map((c, i) => (
-              <CaseStudy key={c.project} c={c} open={i === 0} onOpen={openProject} />
-            ))}
-          </div>
-        </section>
 
         <section id="work" data-nav="work" className={`${wrap} mt-28 scroll-mt-20`}>
           <h2 className="label">Work</h2>
           <Work onOpen={openProject} />
         </section>
 
-        <section id="words" data-nav="words" className={`${wrap} mt-28 scroll-mt-20`}>
-          <h2 className="label">What people say</h2>
-          <div className="grid gap-5 sm:grid-cols-2">
-            {testimonials.map((t, i) => (
-              <figure key={t.name} className={`reveal flex flex-col rounded-lg border border-line bg-panel p-5 ${i === 0 ? 'sm:col-span-2' : ''}`}>
-                <blockquote className={`flex-1 leading-relaxed text-head ${i === 0 ? 'text-lg' : 'text-sm'}`}>
-                  <span className="mr-1 font-mono text-accent" aria-hidden="true">“</span>
-                  {t.quote}
-                </blockquote>
-                <figcaption className="mt-4 border-t border-line pt-3">
-                  <p className="font-medium text-head">{t.name}</p>
-                  <p className="text-xs">{t.title}</p>
-                  <p className="mt-1 font-mono text-xs text-ink">{t.note} · via LinkedIn</p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-
-        <section id="skills" data-nav="words" className={`${wrap} mt-20`}>
+        <section id="skills" data-nav="work" className={`${wrap} mt-20`}>
           <h2 className="label">Skills</h2>
           <p className="max-w-4xl font-mono text-sm leading-relaxed text-head">{tech.join(' · ')}</p>
           <p className="mt-3 max-w-4xl text-sm leading-relaxed">{capabilities.join(' · ')}</p>
         </section>
 
-        <section id="contact" data-nav="contact" className={`${wrap} mt-28 scroll-mt-20 pb-28`}>
+        <section ref={contact} id="contact" data-nav="contact" className={`${wrap} mt-28 scroll-mt-20 pb-28`}>
           <h2 className="label">Contact</h2>
-          <p className="max-w-3xl text-3xl font-medium leading-snug text-head">Email is the quickest way to reach me. I reply within a day or two.</p>
+          <p className="max-w-3xl text-3xl font-medium leading-snug text-head">Email me or message me on LinkedIn. I reply within a day or two, and a call works too.</p>
           <div className="mt-8">
             <Actions from="contact" />
           </div>
           <CopyEmail />
+          <div className="mt-12 max-w-xl">
+            <div id="abroad" className="rounded-lg border border-accent/40 bg-panel p-6">
+              <h2 className="font-mono text-xs uppercase tracking-widest text-accent">Hiring from outside India</h2>
+              <dl className="mt-5 space-y-4 text-sm leading-relaxed">
+                {abroad.map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="font-mono text-xs uppercase tracking-widest text-head">{k}</dt>
+                    <dd className="mt-1">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
         </section>
       </main>
 
+      <PhoneBar show={bar && !open} />
       {open && <Viewer project={open} onClose={close} />}
     </>
   )

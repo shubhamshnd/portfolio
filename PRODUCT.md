@@ -25,6 +25,8 @@ There is no contact form and no booking link.
 
 ## Positioning
 
+Dec 16 consulting pass: the first screen, link preview card and about text now lead with digital transformation and process excellence (consulting firms, plus transformation roles at port, logistics and supply chain companies), with the IIM Mumbai PGPM in view. Port work and AI stay as the proof. Page order: hero, case studies, recommendations, experience, work (6 cards, then Show all), skills, contact. On phones a bottom bar with Email, LinkedIn and Résumé shows between the hero buttons and the contact section. The Dec 12 positioning below is kept for context.
+
 Dec 2026 recruiter pass: he is presented as the engineer who builds port software ("Digital Solutions Engineer · Ports & Logistics"), not as a port operations manager, because his proof is systems he built. Port language stays (berths, MBCs, demurrage) as the edge over generic engineers. Earlier positioning, kept for context:
 
 Port operations and digital transformation. He has spent three years inside dry and liquid bulk terminals turning port work (berth planning, quay, yard, gate, invoicing) into systems, and can show operational outcomes: 30+ processes automated, 90+ reports automated, systems at seven port sites. Don't quote berth utilization or arrival-accuracy figures (Shubham removed them, Nov 2026).
@@ -34,7 +36,7 @@ Goal: a port or terminal role abroad (UAE, Saudi Arabia, Qatar, Oman, Singapore,
 ## Operating Context
 
 - Visitors usually arrive from LinkedIn, a recruiter's shortlist or the résumé, and judge him within one or two screens.
-- The site is a single, short page:
+- The site is a single, short page (order changed Dec 16, see Positioning):
   - hero: the lead, role and proof line, open-to line, Email / Résumé / LinkedIn, four KPIs
   - Experience: short intro, the three roles with dates, the sites his systems run at; Education and a "Hiring from outside India" box beside it
   - three case studies (problem, what I did, impact), work as a card grid (12), three LinkedIn recommendations, skills, contact

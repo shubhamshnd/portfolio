@@ -5,14 +5,14 @@ export const SITE = 'https://www.shubhamshnd.in'
 
 export const profile = {
   name: 'Shubham Shinde',
-  title: 'Digital Solutions Engineer · Ports & Logistics',
+  title: 'Digital transformation · Ports and operations',
   // Hero: one line on what I do, one line of proof.
-  lead: 'I build the software a port runs on.',
+  lead: 'I map how operations really run, then build and roll out the fix.',
   summary:
-    'In-house port ERP, live operations dashboards and AI on operations data, in daily use at seven JSW Infrastructure sites. Promoted twice in three years.',
+    'I ran the build-versus-buy case that replaced a licensed port system with one built in-house, automated 90+ reports and 30+ processes, and rolled them out across seven port sites. Promoted twice in three years. PGPM (MBA) at IIM Mumbai.',
   // Above the fold: what I'm looking for, and where.
   openTo:
-    'Open to solutions engineering, data and AI engineering, and digital transformation roles in ports, logistics and supply chain. Based in Mumbai, open to relocating to the GCC, Singapore or Europe.',
+    'Open to digital transformation, process excellence and AI consulting roles, and to transformation roles at port, logistics and supply chain companies. Based in Mumbai, open to remote work and to relocating.',
   role: 'Deputy Manager, Digital Solutions Engineer',
   company: 'JSW Infrastructure',
   location: 'Navi Mumbai, India',
@@ -21,8 +21,9 @@ export const profile = {
     'PGPM (MBA), IIM Mumbai, weekend programme, 2026 – 2028',
   ],
   intro: [
-    "I joined JSW Infrastructure, India's second-largest private port operator, as a graduate engineer trainee in 2023. I sit with shift in-charges, planners and finance, find where the hours and the demurrage go, write the requirements operations, finance and IT sign off on, then build the system myself and roll it out site by site.",
-    "The biggest one is PortBird, a port ERP that replaced a licensed system at Dharamtar and then ran the JNPA liquid terminal on the same core, with invoices posting to SAP and the GST portal without re-entry. Around it: automated reporting, a live view of every JSW port, and an LLM assistant that answers operations questions with the SQL behind each number.",
+    "I joined JSW Infrastructure, India's second-largest private port operator, as a graduate engineer trainee in 2023. Most of my work starts the same way. I sit with shift in-charges, planners, finance and HSE, map how the process really runs, and find where the hours and the demurrage go. Then I write the business case and the requirements that operations, finance and IT sign off on, build the system, and roll it out site by site.",
+    "That's how a licensed port system was replaced. I ran the build-versus-buy evaluation, built PortBird in-house, and moved Dharamtar and then the JNPA liquid terminal onto it, with invoices posting to SAP and the GST portal without re-entry. Around it sit 90+ automated reports, a live view of every JSW port, and an AI assistant that answers operations questions and shows the SQL behind each number.",
+    "I'm now doing my PGPM (MBA) at IIM Mumbai on weekends, with a capstone on AI for supply-chain decisions. I'd like my next role to do this work across more companies.",
   ],
   // Headline numbers in the hero. All confirmed by Shubham (see PRODUCT.md).
   highlights: [
@@ -229,34 +230,35 @@ export const capabilities = ['Requirements and BRDs', 'Process mapping', 'Build 
 // Technology, only what the projects above actually use.
 export const tech = ['Python', 'SQL', 'PostgreSQL', 'Azure Data Lake', 'Databricks', 'Kafka', 'Spark', 'LLMs, RAG, text-to-SQL', 'YOLO', 'ONNX', 'Hugging Face', 'SAP and GST APIs', 'Siemens S7', 'Django', 'Flask', 'Next.js', 'Flutter', 'Electron']
 
-// Flagship work. project = id in `projects` (for its screens).
+// Flagship work, written as engagements: situation, what I did, result. The title carries the result,
+// so a closed card on a phone still shows a number. project = id in `projects` (for its screens).
 export const cases = [
   {
     project: 'portbird',
-    title: 'Replacing a licensed port system with one built in-house',
+    title: 'Replacing a licensed port system: no licence fee, about 7,500 hours of reporting removed a year',
     client: 'JSW Dharamtar Port, then JSW JNPA Liquid Terminal',
-    role: 'Business case, architecture, build and rollout',
-    problem: 'Operations, billing and reporting were split between a licensed port system, spreadsheets and separate posting to SAP and the GST portal. The product did not follow how the port runs its barges and MBCs, and the port did not own its data.',
-    decision: 'Build in-house rather than renew or buy: a port ERP shaped around our own vessel, barge and berth processes, with SAP and GST integrated so an invoice is entered once. Live at Dharamtar first, then rebuilt for the liquid terminal on the same core.',
-    impact: ['No licence or annual maintenance fee at either site', '90+ reports automated (50+ Dharamtar, 40+ JNPA)', 'About 7,500 hours of manual reporting removed a year', 'Invoices posted to SAP without re-entry'],
-  },
-  {
-    project: 'rag-reporting',
-    title: 'Answering operations questions in plain English',
-    client: 'Port operations and management, Dharamtar',
-    role: 'Design and build',
-    problem: 'Questions like which equipment handled the most cargo, or which delays were most common, needed someone to pull data and build a one-off report.',
-    decision: 'An LLM assistant with retrieval that writes the query against operations data and always shows its date range and the SQL behind the answer, so every number can be checked. Built into PortBird next to the reports people already use.',
-    impact: ['An answer and a chart in one step', 'Every number comes with the query that produced it'],
+    role: 'Business case, requirements, build and rollout',
+    problem: "Operations, billing and reporting were split between a licensed port system, spreadsheets and separate posting to SAP and the GST portal. The product didn't follow how the port runs its barges and MBCs, and the port didn't own its data.",
+    decision: 'Ran the build-versus-buy evaluation and made the case to build in-house. Wrote the requirements with operations, finance and IT, then built PortBird around the port\'s own vessel, barge and berth processes, with SAP and GST integrated so an invoice is entered once. Live at Dharamtar first, then rebuilt for the liquid terminal on the same core.',
+    impact: ['No licence or annual maintenance fee at either site', '90+ reports automated (50+ Dharamtar, 40+ JNPA)', 'About 7,500 hours of manual reporting removed a year', 'Invoices post to SAP without re-entry'],
   },
   {
     project: 'digital-logbook',
-    title: 'Digitising registers across seven sites',
+    title: 'Moving 30+ paper processes onto one platform across seven sites',
     client: 'Operations, safety and admin teams, JSW Infrastructure',
     role: 'Architecture, build and rollout',
     problem: 'Routine processes ran on paper registers and spreadsheets, each in its own format, with no owner or approval trail.',
-    decision: 'One configurable platform instead of an app per register or a low-code licence. An EAV data model makes a new register a configuration, with approval workflows, data ownership and role-based access built in.',
-    impact: ['30+ processes digitized', 'Live at seven sites', 'Every entry has an owner, validation and an approval trail'],
+    decision: 'Chose one configurable platform over an app per register or a low-code licence, so a new register is set up, not coded. Approvals, data ownership and role-based access are built in. Rolled it out site by site.',
+    impact: ['30+ processes digitized', 'Live at seven sites', 'Every entry has an owner, a check and an approval trail'],
+  },
+  {
+    project: 'rag-reporting',
+    title: 'Operations questions answered in one step, with the SQL behind every number',
+    client: 'Port operations and management, Dharamtar',
+    role: 'Design and build',
+    problem: 'Questions like which equipment handled the most cargo, or which delays were most common, needed someone to pull data and build a one-off report.',
+    decision: 'Built an AI assistant (an LLM with retrieval and text-to-SQL) into PortBird, next to the reports people already use. Every answer shows its date range and the query behind it, so each number can be checked.',
+    impact: ['An answer and a chart in one step', 'Every number comes with the query that produced it'],
   },
 ]
 
