@@ -394,9 +394,10 @@ export default function Portfolio() {
   useEffect(() => {
     const go = () => {
       const id = decodeURIComponent(location.hash.slice(1))
-      const el = id && document.getElementById(id)
+      if (!id) return
+      const el = document.getElementById(id)
       if (!el) {
-        const p = id && byId(id)
+        const p = byId(id)
         if (p?.media.length) setOpen(p)
         return
       }
