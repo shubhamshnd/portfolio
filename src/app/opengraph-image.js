@@ -30,8 +30,8 @@ export default function OG() {
           <div style={{ fontSize: 28, marginTop: 14, color: '#ffb020' }}>{profile.highlights.slice(0, 3).map((h) => `${h.value} ${h.label}`).join('  ·  ')}</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', fontSize: 26, color: '#94a3b8' }}>
-          <div style={{ display: 'flex', borderLeft: '4px solid #ffb020', paddingLeft: 18, color: '#e2e8f0' }}>Open to port and terminal roles in the GCC, Singapore and Europe</div>
-          <div style={{ display: 'flex', marginTop: 22 }}>{`${profile.role}, ${profile.company}`}</div>
+          <div style={{ display: 'flex', borderLeft: '4px solid #ffb020', paddingLeft: 18, color: '#e2e8f0' }}>Open to digital transformation and process excellence roles · Mumbai, remote or abroad</div>
+          <div style={{ display: 'flex', marginTop: 22 }}>{`Deputy Manager, ${profile.company} · PGPM, IIM Mumbai`}</div>
         </div>
       </div>
     ),

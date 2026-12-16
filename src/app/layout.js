@@ -7,8 +7,8 @@ const sans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono' })
 
 const description =
-  'Shubham Shinde, Digital Solutions Engineer at JSW Infrastructure. Built an in-house port ERP with SAP and GST integration, live operations dashboards and an LLM operations assistant, running at seven port sites. Open to solutions, data and AI engineering roles in ports, logistics and supply chain.'
-const title = 'Shubham Shinde · Digital Solutions Engineer · Ports & Logistics'
+  'Deputy Manager at JSW Infrastructure and PGPM (MBA) student at IIM Mumbai. Replaced a licensed port system with one built in-house and automated 90+ reports and 30+ processes across seven port sites. Open to digital transformation, process excellence and AI roles.'
+const title = `${profile.name} · ${profile.title}`
 
 export const metadata = {
   metadataBase: new URL(SITE),
@@ -45,7 +45,7 @@ const person = {
       { '@type': 'CollegeOrUniversity', name: 'IIM Mumbai' },
     ],
     address: { '@type': 'PostalAddress', addressLocality: 'Navi Mumbai', addressRegion: 'Maharashtra', addressCountry: 'IN' },
-    knowsAbout: ['Port operations', 'Terminal operations', 'Berth planning', 'Port management systems', 'Liquid bulk terminals', 'Dry bulk terminals', 'Digital transformation', 'SAP integration', 'Process automation', 'Operations dashboards', 'AI'],
+    knowsAbout: ['Digital transformation', 'Process excellence', 'Port operations', 'Terminal operations', 'Berth planning', 'Port management systems', 'Liquid bulk terminals', 'Dry bulk terminals', 'SAP integration', 'Process automation', 'Operations dashboards', 'AI'],
     sameAs: profile.links.filter((l) => l.href.startsWith('http')).map((l) => l.href),
   },
 }
