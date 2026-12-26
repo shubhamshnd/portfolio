@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { track } from '@vercel/analytics'
-import { profile, experience, sites, abroad, projects, capabilities, tech, cases, testimonials } from '@/data/site'
+import { profile, experience, sites, abroad, projects, capabilities, tech, cases, testimonials, sideProject } from '@/data/site'
 
 const NAV = [
   { id: 'cases', label: 'Cases' },
@@ -532,6 +532,9 @@ export default function Portfolio() {
           <h2 className="label">Skills</h2>
           <p className="max-w-4xl font-mono text-sm leading-relaxed text-head">{tech.join(' · ')}</p>
           <p className="mt-3 max-w-4xl text-sm leading-relaxed">{capabilities.join(' · ')}</p>
+          <p className="mt-6 text-sm leading-relaxed">
+            {sideProject.text} <a href={sideProject.href} className="text-accent underline underline-offset-4">{sideProject.label}</a>.
+          </p>
         </section>
 
         <section ref={contact} id="contact" data-nav="contact" className={`${wrap} mt-28 scroll-mt-20 pb-28`}>

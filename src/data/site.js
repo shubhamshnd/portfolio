@@ -64,6 +64,9 @@ export const experience = [
   },
 ]
 
+// One line under Skills. Also how search engines find /libreguitar from the home page.
+export const sideProject = { text: 'Outside work, I made', label: 'LibreGuitar, a free guitar learning app', href: '/libreguitar' }
+
 // Where my systems run. Shown as one line under Experience.
 export const sites = ['JSW Dharamtar Port', 'JSW JNPA Liquid Terminal', 'JSW Jaigarh Port', 'JSW South West Port, Goa', 'JSW Mangalore Port', 'Keni', 'MCPL', 'MCTPL']
 
