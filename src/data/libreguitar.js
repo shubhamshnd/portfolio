@@ -4,11 +4,11 @@ export const DOWNLOAD = `${REPO}/releases/latest`
 
 export const app = {
   name: 'LibreGuitar',
-  metaTitle: 'LibreGuitar: free guitar learning app, no subscription',
+  metaTitle: 'Free guitar learning app, no subscription | LibreGuitar',
   description:
-    'Learn guitar from zero for free. LibreGuitar teaches ten chords and 72 songs, and listens through your microphone to check what you play. No subscription, account or ads. For Mac and Windows.',
+    'A free guitar learning app for beginners. Learn ten chords, play 72 songs, and it listens to check you got them right. No subscription, no ads. Mac and Windows.',
   title: 'A free guitar learning app with no subscription',
-  lead: 'LibreGuitar takes you from holding the guitar to playing songs. It listens through your microphone and tells you when a chord is right. There is no trial, no account and no ads.',
+  lead: 'LibreGuitar is a free, open-source app for beginners. It takes you from holding the guitar to playing songs. It listens through your microphone and tells you when a chord is right. There is no trial, no account and no ads.',
   platforms: 'Mac and Windows, version 1.0.0. The code is on GitHub, with steps to build it for iPhone, Android and the web.',
   why: "I wanted to learn a few songs, and the guitar apps I found cost a lot. So I built one, and I'm giving it away.",
 }
@@ -31,14 +31,27 @@ export const play = [
   ['Add your own songs', 'Paste chords from any chord site, or add a song from the free song store.'],
 ]
 
+// Titles from the app's own song list, grouped by the chords they use there.
+export const songs = [
+  ['Em and D', ['A Horse with No Name', 'Break On Through', 'Drunken Sailor', 'Shady Grove']],
+  ['D and A', ['Jambalaya', 'Achy Breaky Heart', 'Clementine', 'Tom Dooley']],
+  ['A, D and E', ['Three Little Birds', 'Wild Thing', 'Chasing Cars', 'Stir It Up', 'La Bamba', 'Amazing Grace']],
+  ['G, C, D and Em', ['Zombie', 'Stand by Me', 'Wagon Wheel', 'Take Me Home, Country Roads', 'Brown Eyed Girl', 'Good Riddance']],
+  ['C, G, Am and F', ["Let It Be", "I'm Yours", 'Save Tonight']],
+  ['D, A, Bm and G', ['With or Without You', 'Photograph', 'Love Story', "Don't Stop Believin'"]],
+]
+
 // Compared honestly: people searching for this deserve the right answer, even when it is another app.
-export const choose = [
-  ['You want an app that checks your chords, for free', 'LibreGuitar. Nothing in it is locked or paid.'],
-  ['You learn best from a teacher on video', 'JustinGuitar. The beginner lessons on its website are free and very good. LibreGuitar has no videos, so the two work well together.'],
-  ['You want a polished phone app and a big song catalogue', 'Simply Guitar or Yousician. Expect to pay a subscription for most of it.'],
+// Checked on each maker's own site on 28 December 2026.
+export const compare = [
+  ['LibreGuitar', 'Everything: all lessons, all songs and the microphone check.', 'Choose it if you want an app that checks your chords and never asks you to pay. It has no videos and no teacher.'],
+  ['JustinGuitar', 'The beginner course on the website. The Lessons & Songs app is a paid subscription.', 'Choose it if you learn best from a teacher on video. It works well next to LibreGuitar.'],
+  ['Simply Guitar', 'The first part of the Guitar Basics I course. The rest needs a subscription.', 'Choose it if you want a polished phone app with video lessons and do not mind paying.'],
+  ['Yousician', 'A 7-day trial of Premium+ for new customers. Unlimited lessons need a paid plan.', 'Choose it if you want a very large song catalogue, or other instruments too.'],
 ]
 
 export const faq = [
+  ['Can I learn guitar with a free app?', 'You can learn the basics: how to hold the guitar, the common open chords, changing between them and playing full songs. That is what LibreGuitar covers. A teacher or a video course helps more with posture and technique.'],
   ['Is LibreGuitar really free?', 'Yes. Every lesson and song is free, and there are no ads. If it helps you, you can sponsor it on GitHub, but nothing depends on that.'],
   ['Does it work with an acoustic guitar?', 'Yes. It listens through the microphone in your computer, so you do not need a cable or any extra gear.'],
   ['Does it work offline?', 'Yes, once it is installed. You only need the internet to browse the song store.'],

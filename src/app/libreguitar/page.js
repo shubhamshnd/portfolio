@@ -1,5 +1,5 @@
 import { SITE, profile } from '@/data/site'
-import { REPO, DOWNLOAD, app, shots, learn, play, choose, faq } from '@/data/libreguitar'
+import { REPO, DOWNLOAD, app, shots, learn, play, songs, compare, faq } from '@/data/libreguitar'
 
 const url = `${SITE}/libreguitar`
 const share = { url: '/projects/libreguitar/share.png', width: 1200, height: 630, alt: shots.song.alt }
@@ -93,15 +93,30 @@ export default function LibreGuitar() {
       </section>
 
       <section className="mt-20">
-        <h2 className={H2}>Which guitar app should you use?</h2>
+        <h2 className={H2}>Easy guitar songs, by the chords you know</h2>
+        <p className="mt-4 max-w-prose leading-relaxed">Some of the songs in the app. Two chords are enough for the first ones.</p>
         <dl className="mt-6 divide-y divide-line border-y border-line">
-          {choose.map(([need, answer]) => (
-            <div key={need} className="grid gap-1 py-5 sm:grid-cols-2 sm:gap-8">
-              <dt className="font-medium text-head">{need}</dt>
-              <dd className="max-w-prose leading-relaxed">{answer}</dd>
+          {songs.map(([chords, titles]) => (
+            <div key={chords} className="grid gap-1 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8">
+              <dt className="font-medium text-head">{chords}</dt>
+              <dd className="leading-relaxed">{titles.join(' · ')}</dd>
             </div>
           ))}
         </dl>
+      </section>
+
+      <section className="mt-20">
+        <h2 className={H2}>Which guitar learning apps are really free?</h2>
+        <p className="mt-4 max-w-prose leading-relaxed">Most of them let you start for free and then ask for a subscription. This is what each one gave for free in December 2026.</p>
+        <div className="mt-6 divide-y divide-line border-y border-line">
+          {compare.map(([name, free, pick]) => (
+            <div key={name} className="grid gap-2 py-5 md:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1fr)] md:gap-8">
+              <h3 className="font-medium text-head">{name}</h3>
+              <p className="leading-relaxed"><span className="text-head">Free:</span> {free}</p>
+              <p className="leading-relaxed">{pick}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="mt-20">

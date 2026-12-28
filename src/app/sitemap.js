@@ -5,6 +5,6 @@ export default function sitemap() {
   return [
     { url: SITE, lastModified: now, changeFrequency: 'monthly', priority: 1 },
     { url: `${SITE}/resume`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${SITE}/libreguitar`, lastModified: new Date('2026-12-26'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE}/libreguitar`, lastModified: new Date('2026-12-28'), changeFrequency: 'monthly', priority: 0.8 },
   ]
 }
