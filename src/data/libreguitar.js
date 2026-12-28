@@ -6,10 +6,10 @@ export const app = {
   name: 'LibreGuitar',
   metaTitle: 'Free guitar learning app, no subscription | LibreGuitar',
   description:
-    'A free guitar learning app for beginners. Learn ten chords, play 72 songs, and it listens to check you got them right. No subscription, no ads. Mac and Windows.',
+    'A free guitar learning app for beginners. Learn ten chords, play 72 songs, and it listens to check you got them right. No subscription or ads. Android, Mac, Windows.',
   title: 'A free guitar learning app with no subscription',
   lead: 'LibreGuitar is a free, open-source app for beginners. It takes you from holding the guitar to playing songs. It listens through your microphone and tells you when a chord is right. There is no trial, no account and no ads.',
-  platforms: 'Mac and Windows, version 1.0.0. The code is on GitHub, with steps to build it for iPhone, Android and the web.',
+  platforms: 'Android, Mac and Windows, version 1.0.1. The code is on GitHub, with steps to build it for iPhone and the web.',
   why: "I wanted to learn a few songs, and the guitar apps I found cost a lot. So I built one, and I'm giving it away.",
 }
 
@@ -53,9 +53,10 @@ export const compare = [
 export const faq = [
   ['Can I learn guitar with a free app?', 'You can learn the basics: how to hold the guitar, the common open chords, changing between them and playing full songs. That is what LibreGuitar covers. A teacher or a video course helps more with posture and technique.'],
   ['Is LibreGuitar really free?', 'Yes. Every lesson and song is free, and there are no ads. If it helps you, you can sponsor it on GitHub, but nothing depends on that.'],
-  ['Does it work with an acoustic guitar?', 'Yes. It listens through the microphone in your computer, so you do not need a cable or any extra gear.'],
+  ['Does it work with an acoustic guitar?', 'Yes. It listens through the microphone in your phone or computer, so you do not need a cable or any extra gear.'],
   ['Does it work offline?', 'Yes, once it is installed. You only need the internet to browse the song store.'],
-  ['Does it record me?', 'No. The sound is checked on your own computer. It is not saved or sent anywhere.'],
-  ['Is there an iPhone or Android app?', 'Not in the app stores yet. You can build both from the code on GitHub today.'],
-  ['Why does my computer warn me when I open it?', 'The app is not signed with a paid Apple or Microsoft certificate. The download page explains how to open it the first time.'],
+  ['Does it record me?', 'No. The sound is checked on your own phone or computer. It is not saved or sent anywhere.'],
+  ['Is there an Android app?', 'Yes. It is not in the Play Store yet, so download the APK file from GitHub and open it on your phone. The download page has the steps.'],
+  ['Is there an iPhone app?', 'Not in the App Store yet. If you have a Mac, you can build it from the code on GitHub.'],
+  ['Why do I get a warning when I open it?', 'It does not come from an app store, and it has no paid Apple or Microsoft certificate. The download page explains how to open it the first time.'],
 ]
