@@ -237,6 +237,16 @@ export const projects = [
     media: ['/projects/mangalore-ems/01.webp', '/projects/mangalore-ems/02.webp'],
   },
   {
+    id: 'weighbridge',
+    areas: ['IoT/OT', 'Apps'],
+    name: 'Weighbridge system',
+    summary: 'Reads truck weights straight from the weighbridge over a serial connection, so nobody types them in. Handles 500–800 truck transactions a month at Dharamtar and South West Port, and replaced a vendor product.',
+    stats: ['₹10 lakh (about $10.5K) saved'],
+    sites: ['DPPL', 'SWPL'],
+    stack: ['Python', 'PySerial', 'Electron'],
+    media: ['/projects/weighbridge/01.webp'],
+  },
+  {
     id: 'jaigarh-ems',
     areas: ['IoT/OT', 'Data'],
     name: 'Energy monitoring, Jaigarh (Siemens S7)',

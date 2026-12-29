@@ -12,6 +12,7 @@ import argparse
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 from docx.shared import Pt, Inches, RGBColor
@@ -73,9 +74,9 @@ PROJECTS = [
 ]
 
 EDUCATION = [
-    ('PGPM (MBA), IIM Mumbai, two-year weekend programme', 'Jul 2026 – Present',
+    ('PGPM (MBA), two-year weekend programme', 'Indian Institute of Management (IIM) Mumbai', 'Jul 2026 – Present',
      'Capstone: agentic AI for supply-chain decision support with a RAG pipeline over enterprise data.'),
-    ('B.E. Computer Engineering, Ramrao Adik Institute of Technology, Navi Mumbai', '2019 – 2023',
+    ('B.E. Computer Engineering', 'Ramrao Adik Institute of Technology, Navi Mumbai', '2019 – 2023',
      'CGPA 8.1. Grand Finalist, Smart India Hackathon 2023.'),
 ]
 
@@ -104,6 +105,13 @@ def run(p, text, size=11, bold=False, color=None, italic=False):
     return r
 
 
+def link(p, r, url):
+    h = OxmlElement('w:hyperlink')
+    h.set(qn('r:id'), p.part.relate_to(url, RT.HYPERLINK, is_external=True))
+    p._p.replace(r._element, h)
+    h.append(r._element)
+
+
 def rule(p):
     # A bottom border on the heading paragraph: a line, not a shape, so parsers ignore it.
     pPr = p._p.get_or_add_pPr()
@@ -116,7 +124,7 @@ def rule(p):
 
 
 def heading(doc, text):
-    p = doc.add_paragraph()
+    p = doc.add_paragraph(style='Heading 1')
     tight(p, before=11, after=4)
     p.paragraph_format.keep_with_next = True
     run(p, text.upper(), size=11.5, bold=True, color=ACCENT)
@@ -146,6 +154,10 @@ def build(out):
     normal = doc.styles['Normal']
     normal.font.name = FONT
     normal.font.size = Pt(10)
+    fonts = doc.styles['Heading 1'].element.rPr.rFonts  # drop the theme font so headings stay Calibri
+    for a in ('asciiTheme', 'hAnsiTheme', 'eastAsiaTheme', 'cstheme'):
+        fonts.attrib.pop(qn(f'w:{a}'), None)
+    doc.styles['Heading 1'].font.name = FONT
 
     doc.core_properties.title = f'{NAME} Résumé'
     doc.core_properties.author = NAME
@@ -158,7 +170,12 @@ def build(out):
     run(p, TITLE, size=11.5, bold=True, color=ACCENT)
     p = doc.add_paragraph()
     tight(p, after=2)
-    run(p, ' | '.join(CONTACT), size=9.2)
+    for i, c in enumerate(CONTACT):
+        if i:
+            run(p, ' | ', size=9.2)
+        r = run(p, c, size=9.2)
+        if c.startswith('http'):
+            link(p, r, c)
 
     heading(doc, 'Summary')
     p = doc.add_paragraph()
@@ -171,9 +188,14 @@ def build(out):
         tight(p, before=6, after=2)
         p.paragraph_format.keep_with_next = True
         right_tab(p, width)
+        # Title and dates on one line, employer on the next: parsers can't split them when they share a line.
         run(p, role, size=11.2, bold=True)
-        run(p, f', {org}', size=10.8)
         run(p, f'\t{when}', size=10.8)
+        tight(p, before=6)
+        p = doc.add_paragraph()
+        tight(p, after=2)
+        p.paragraph_format.keep_with_next = True
+        run(p, org, size=10.8)
         for it in items:
             bullet(doc, it)
 
@@ -192,12 +214,17 @@ def build(out):
         run(p, v, size=10.8)
 
     heading(doc, 'Education')
-    for school, when, note in EDUCATION:
+    for degree, school, when, note in EDUCATION:
         p = doc.add_paragraph()
         tight(p, before=1)
         right_tab(p, width)
-        run(p, school, size=11, bold=True)
+        p.paragraph_format.keep_with_next = True
+        run(p, degree, size=11, bold=True)
         run(p, f'\t{when}', size=10.8)
+        p = doc.add_paragraph()
+        tight(p)
+        p.paragraph_format.keep_with_next = True
+        run(p, school, size=10.8)
         p = doc.add_paragraph()
         tight(p, after=1)
         run(p, note, size=10.8)
