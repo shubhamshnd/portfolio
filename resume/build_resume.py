@@ -1,8 +1,7 @@
 """Builds the résumé as an ATS-safe Word file: one column, no tables, text boxes,
 headers, footers or images, standard section headings, contact details in the body.
 
-  python3 resume/build_resume.py                 -> public/Shubham_Shinde_Resume.docx (no phone, for the site)
-  python3 resume/build_resume.py --phone "+91 …" out.docx   -> private copy with a phone number
+  python3 resume/build_resume.py                 -> public/Shubham_Shinde_Resume.docx (the copy on the site)
 
 Then make the PDF and the PNG that /resume shows:
   soffice --headless --convert-to pdf --outdir public public/Shubham_Shinde_Resume.docx
@@ -19,26 +18,29 @@ from docx.shared import Pt, Inches, RGBColor
 
 NAME = 'Shubham Shinde'
 TITLE = 'Digital Transformation | Ports, Logistics & Supply Chain | Process Automation & Applied AI'
-CONTACT = ['Navi Mumbai', 'shubhamshindesunil.work@gmail.com', 'linkedin.com/in/shubham-shnd', 'github.com/shubhamshnd', 'shubhamshnd.in']
+CONTACT = ['Navi Mumbai, India (open to relocating)', '+91 9769872553', 'shubhamshindesunil.work@gmail.com', 'linkedin.com/in/shubham-shnd', 'github.com/shubhamshnd', 'shubhamshnd.in']
 
 SUMMARY = (
-    'Digital transformation engineer with 3+ years in port operations at JSW Infrastructure, '
+    'Leads digital transformation in port operations, with 3+ years at JSW Infrastructure, '
     "India's second-largest private port operator. Ran the build-versus-buy case that replaced a licensed port system "
-    'with one built in-house (Rs. 5 crore, about $525K, saved), raised berth occupancy at Dharamtar from 65% to 68.5%, removed about 7,500 hours of manual reporting a year '
-    'and digitized 30+ processes across seven port sites. Works directly with unit heads, the CFO and the CEO, from business case and requirements through build, training and rollout. Promoted twice in three years.'
+    'with one built in-house (Rs. 5 crore, about $525K, saved), raised berth occupancy at Dharamtar from 63% in 2025 to 68.5% in 2026, removed about 7,500 hours of manual reporting a year '
+    'and digitized 30+ processes across seven port sites. Works directly with unit heads, the CFO and the CEO, from business case and requirements through build, training and rollout. Leads a team of two and coordinates ERP vendors and SAP teams. Promoted twice in three years.'
 )
 
 EXPERIENCE = [
-    ('Deputy Manager, Digital Solutions Engineer', 'JSW Infrastructure, Navi Mumbai', 'Oct 2026 – Present', [
-        'Own PortBird, the in-house port ERP that runs vessel calls, barge and MBC operations, berth planning, services and invoicing at the Dharamtar dry bulk port and the JNPA liquid terminal.',
-        'Raised average berth occupancy at Dharamtar from 65% to 68.5%, worth 0.9 MTPA of additional cargo or about $1.35M in EBITDA, using predictive arrival planning, load-port integration and one shared platform for customers and port planners.',
-        'Reduced unnecessary shifting of barges and MBCs, which saved tug, barge and MBC diesel, unloaded mother vessels faster and lowered their demurrage.',
+    ('Deputy Manager, Digital Solutions', 'JSW Infrastructure, Navi Mumbai', 'Oct 2026 – Present', [
+        'Own PortBird, the in-house port ERP that runs vessel calls, barge and MBC operations, berth planning, services and invoicing at the Dharamtar dry bulk port and the JNPA liquid terminal. Lead a team of two on its reports and support.',
+        'Raised Dharamtar\'s 2026 average berth occupancy to 68.5%, from 65% before the August 2026 go-live and 63% in 2025, worth 0.9 MTPA of additional cargo or about $1.35M in EBITDA, using predictive arrival planning, load-port integration and one shared platform for customers and port planners. Less unnecessary barge and MBC shifting also cut diesel use and mother-vessel demurrage.',
         'Built a live operations view of every JSW Infrastructure port: discharge, berths, cargo mix, delays, tides and barge fleet, defined the same way for each site.',
+        'Standardizing site process apps on OneNest, a multi-tenant platform built with two other developers: each site is a tenant, with access by site and user and a configurable approval hierarchy, replacing siloed systems and separate deployments at each site.',
+        'Built container damage detection at the MCTPL gate: ONNX models read RTSP camera streams, detect each container and store timestamped images from every angle.',
+        'Implemented Nagios for one central view of servers across sites, coordinating with each site team and the IT heads.',
     ]),
     ('Assistant Manager, Digital Solutions Engineer', 'JSW Infrastructure, Navi Mumbai', 'Aug 2024 – Oct 2026', [
-        'Ran the build-versus-buy evaluation and made the business case to replace a licensed port system with PortBird, saving Rs. 5 crore (about $525K) in licence cost and Rs. 20 lakh (about $21K) a year in maintenance across Dharamtar (DPPL) and JNPA.',
-        'Rebuilt PortBird for liquid bulk at JNPA: multi-parcel tanker calls, pipeline and tank-farm allocation, drag-and-drop berth planning, hourly pumping logs, NOR and laytime.',
+        'Ran the build-versus-buy evaluation and made the business case to replace a licensed port system with PortBird, saving Rs. 5 crore (about $525K) in licence cost and Rs. 20 lakh (about $21K) a year in maintenance across Dharamtar and JNPA.',
         'Led requirements workshops, user training and rollout with operations, finance and HSE teams across three sites; wrote the BRDs, solution designs and rollout plans, and set priorities with unit heads, the CFO and the CEO.',
+        'Managed SAP integrations for four port management systems, two of them also covering SAP to GST, plus outbound messages from SAP to each system, coordinating the application vendors with the SAP PI and FICO teams.',
+        'Rebuilt PortBird for liquid bulk at JNPA: multi-parcel tanker calls, pipeline and tank-farm allocation, drag-and-drop berth planning, hourly pumping logs, NOR and laytime.',
         'Automated 90+ daily progress and MIS reports (50+ Dharamtar, 40+ JNPA) that were compiled by hand in Excel, using Python pipelines and removing about 7,500 hours of manual work a year (about 25 hours every working day).',
         'Moved 30+ paper processes onto one configurable Digital Logbook (EAV data model, approval workflows, RBAC), so every entry has an owner, a check and an approval trail; rolled it out to seven sites with a live Headcount Dashboard.',
         'Integrated invoicing with SAP and the GST e-invoice portal, so finance enters each invoice once; added Microsoft Entra ID sign-in and role-based access control.',
@@ -48,25 +50,25 @@ EXPERIENCE = [
         'Built energy monitoring from Moxa gateways and Siemens S7 PLCs, streamed through Kafka and Spark into PostgreSQL and a live dashboard.',
     ]),
     ('Graduate Engineer Trainee', 'JSW Infrastructure (Dharamtar Port), Raigad', 'Aug 2023 – Aug 2024', [
-        'Built a weighbridge management system, reading weights over serial (PySerial), for 500–800 truck transactions a month at two sites, Dharamtar (DPPL) and South West Port (SWPL), saving Rs. 10 lakh (about $10.5K) in licence, AMC and other costs.',
+        'Built a weighbridge management system, reading weights over serial (PySerial), for 500–800 truck transactions a month at two sites, Dharamtar and South West Port, saving Rs. 10 lakh (about $10.5K) in licence, AMC and other costs.',
         'Replaced paper gate passes with online approvals, QR stickers and a Flutter app for security.',
-        'Built camera-based speed checks for port roads: YOLO detects vehicles and an ANPR model on ONNX reads the plates.',
         'Selected for the GET Excellence Program at MDI Gurgaon (2024).',
     ]),
 ]
 
 SKILLS = [
-    ('Transformation and delivery', 'Business cases, build versus buy, process mapping, process automation, requirements and BRDs, stakeholder management, user training, multi-site rollout, data governance and RBAC'),
-    ('Ports and enterprise systems', 'Port ERP, berth planning, dry and liquid bulk, barge and MBC operations, laytime and demurrage, SAP, GST e-invoicing'),
-    ('AI and analytics', 'LLMs, RAG, text-to-SQL, agentic AI, LangGraph, MCP, Azure AI Foundry, Hugging Face, pgvector, YOLO, ONNX, forecasting, Monte Carlo simulation, operations dashboards'),
+    ('Transformation and delivery', 'Business cases, build versus buy, process mapping, process automation, requirements and BRDs, stakeholder and vendor management, user training, multi-site rollout, data governance and RBAC'),
+    ('Ports and enterprise systems', 'Port ERP, berth planning, dry and liquid bulk, barge and MBC operations, laytime and demurrage, SAP integration (PI, FICO), GST e-invoicing'),
+    ('AI and analytics', 'LLMs, RAG, text-to-SQL, agentic AI, LangGraph, MCP, Azure AI Foundry, Hugging Face, pgvector, computer vision (YOLO, ONNX, RTSP), forecasting, Monte Carlo simulation, KPI and operations dashboards'),
     ('Data and cloud', 'Python, SQL, PostgreSQL, Pandas, ETL/ELT pipelines, data modelling, Microsoft Azure (Data Lake Storage, Entra ID), Databricks, Delta Lake, Kafka, Spark'),
+    ('Integration, OT and IoT', 'Siemens S7 PLC, Moxa gateways, serial devices, Nagios server monitoring'),
     ('Applications', 'Django, Flask, FastAPI, REST APIs, TypeScript, Node.js, Next.js, Flutter, Electron, Docker, Git'),
-    ('Integration and OT', 'Siemens S7 PLC, Moxa gateways, serial devices'),
 ]
 
 PROJECTS = [
     ('SCAI (github.com/shubhamshnd/SCAI)', 'Supply-chain AI agent for procurement and logistics questions, built with LangGraph, pgvector and FastAPI. Asks for missing details before it answers, and flags low confidence instead of guessing.'),
     ('ytmcp (pypi.org/project/ytmcp)', 'MCP server published on PyPI that gives AI assistants timestamped YouTube transcripts.'),
+    ('LibreGuitar (github.com/shubhamshnd/libreguitar)', 'Free, open-source (MIT) guitar-learning app for Mac, Windows and Android that listens through the microphone and checks each chord.'),
 ]
 
 EDUCATION = [
@@ -132,7 +134,7 @@ def bullet(doc, text):
     run(p, text, size=10.8)
 
 
-def build(phone, out):
+def build(out):
     doc = Document()
     s = doc.sections[0]
     s.page_height, s.page_width = Inches(11.69), Inches(8.27)  # A4
@@ -155,7 +157,7 @@ def build(phone, out):
     run(p, TITLE, size=11.5, bold=True, color=ACCENT)
     p = doc.add_paragraph()
     tight(p, after=2)
-    run(p, ' | '.join(CONTACT[:1] + ([phone] if phone else []) + CONTACT[1:]), size=9.2)
+    run(p, ' | '.join(CONTACT), size=9.2)
 
     heading(doc, 'Summary')
     p = doc.add_paragraph()
@@ -167,7 +169,6 @@ def build(phone, out):
         p = doc.add_paragraph()
         tight(p, before=6, after=2)
         p.paragraph_format.keep_with_next = True
-        p.paragraph_format.page_break_before = role.startswith('Graduate')  # start page 2 on a whole role
         right_tab(p, width)
         run(p, role, size=11.2, bold=True)
         run(p, f', {org}', size=10.8)
@@ -182,7 +183,7 @@ def build(phone, out):
         run(p, f'{k}: ', size=10.8, bold=True)
         run(p, v, size=10.8)
 
-    heading(doc, 'Projects')
+    heading(doc, 'Open-Source and Side Projects')
     for k, v in PROJECTS:
         p = doc.add_paragraph()
         tight(p, after=1)
@@ -210,8 +211,7 @@ def build(phone, out):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('--phone', default='')
     ap.add_argument('out', nargs='?', default='public/Shubham_Shinde_Resume.docx')
     a = ap.parse_args()
-    build(a.phone, a.out)
+    build(a.out)
     print(a.out)

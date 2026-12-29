@@ -13,7 +13,7 @@ export const profile = {
   // Above the fold: what I'm looking for, and where.
   openTo:
     'Open to digital transformation, process excellence and AI consulting roles, and to transformation roles at port, logistics and supply chain companies. Based in Mumbai, open to remote work and to relocating.',
-  role: 'Deputy Manager, Digital Solutions Engineer',
+  role: 'Deputy Manager, Digital Solutions',
   company: 'JSW Infrastructure',
   location: 'Navi Mumbai, India',
   education: [
@@ -45,22 +45,22 @@ export const profile = {
 // Roles, newest first. The promotions are the point.
 export const experience = [
   {
-    role: 'Deputy Manager, Digital Solutions Engineer',
+    role: 'Deputy Manager, Digital Solutions',
     when: 'Oct 2026 – now',
     org: 'JSW Infrastructure, Navi Mumbai',
-    text: 'Own the port ERP and the network-wide operations view. Raised average berth occupancy at Dharamtar from 65% to 68.5%, worth 0.9 MTPA of additional cargo or about $1.35M in EBITDA, by predicting barge and MBC arrivals, integrating with the load port and bringing customers onto the same platform. Less unnecessary shifting also saved tug, barge and MBC diesel and cut mother-vessel demurrage.',
+    text: 'Own the port ERP and the network-wide operations view, and lead a team of two on PortBird reports and support. Raised Dharamtar\'s 2026 average berth occupancy to 68.5%, from 65% before the August 2026 go-live and 63% in 2025, worth 0.9 MTPA of additional cargo or about $1.35M in EBITDA, by predicting barge and MBC arrivals, integrating with the load port and bringing customers onto the same platform. Less unnecessary shifting also saved tug, barge and MBC diesel and cut mother-vessel demurrage. Now standardizing site process apps on OneNest, one platform with each site as a tenant. Also built container damage detection at the MCTPL gate, and set up Nagios with the site teams and IT heads for one view of servers across sites.',
   },
   {
     role: 'Assistant Manager, Digital Solutions Engineer',
     when: 'Aug 2024 – Oct 2026',
     org: 'JSW Infrastructure, Navi Mumbai',
-    text: 'Built PortBird for dry and liquid bulk, SAP and GST e-invoicing, 90+ automated reports, and the Digital Logbook and Headcount platforms across seven sites.',
+    text: 'Built PortBird for dry and liquid bulk, SAP and GST e-invoicing, 90+ automated reports, and the Digital Logbook and Headcount platforms across seven sites. Managed SAP integrations for four port management systems, two of them also covering SAP to GST, with the application vendors and the SAP PI and FICO teams.',
   },
   {
     role: 'Graduate Engineer Trainee',
     when: 'Aug 2023 – Aug 2024',
     org: 'JSW Dharamtar Port, Raigad',
-    text: 'Weighbridge system for 500–800 truck transactions a month at Dharamtar and South West Port, saving ₹10 lakh (about $10.5K) in licence, maintenance and other costs. QR gate passes, and YOLO speed checks on port roads. Selected for the GET Excellence Program at MDI Gurgaon.',
+    text: 'Weighbridge system for 500–800 truck transactions a month at Dharamtar and South West Port, saving ₹10 lakh (about $10.5K) in licence, maintenance and other costs. QR gate passes. Selected for the GET Excellence Program at MDI Gurgaon.',
   },
 ]
 
@@ -188,6 +188,15 @@ export const projects = [
     ],
   },
   {
+    id: 'onenest',
+    areas: ['Apps'],
+    name: 'OneNest: one platform for site process apps',
+    summary: 'A standard home for process automation apps, to replace siloed systems and a separate deployment at each site. Each site is a tenant, with access set by site and by user and an approval hierarchy that is configured, not coded. Built with two other developers.',
+    stats: [],
+    stack: ['Python', 'Flask', 'RBAC', 'Multi-tenant'],
+    media: [],
+  },
+  {
     id: 'digital-logbook',
     areas: ['Apps'],
     name: 'Digital Logbook',
@@ -208,13 +217,14 @@ export const projects = [
     media: ['/projects/headcount-dashboard/01.webp', '/projects/headcount-dashboard/02.webp'],
   },
   {
-    id: 'anpr-speed',
+    id: 'container-damage',
     areas: ['AI', 'IoT/OT'],
-    name: 'Vehicle speed detection',
-    summary: 'Speed checks on port roads: YOLO detects vehicles, an ANPR model on ONNX reads the plates, and violations go to a live dashboard and reports.',
+    name: 'Container damage detection at the gate',
+    summary: 'ONNX models read RTSP camera streams at the MCTPL gate, detect each container and capture it from every angle, so there is a timestamped record of its condition.',
     stats: [],
-    stack: ['YOLO', 'ANPR', 'ONNX', 'Flask'],
-    media: ['/projects/anpr-speed/01.webp', '/projects/anpr-speed/02.webp'],
+    sites: ['MCTPL'],
+    stack: ['ONNX', 'RTSP', 'Computer vision'],
+    media: [],
   },
   {
     id: 'energy-monitoring',
@@ -231,7 +241,7 @@ export const projects = [
 export const capabilities = ['Requirements and BRDs', 'Process mapping', 'Business cases and build versus buy', 'Stakeholder management', 'User training', 'Phased multi-site rollout', 'Data governance and RBAC']
 
 // Technology, only what the projects above actually use.
-export const tech = ['Python', 'SQL', 'PostgreSQL', 'Azure Data Lake', 'Databricks', 'Kafka', 'Spark', 'LLMs, RAG, text-to-SQL', 'YOLO', 'ONNX', 'Hugging Face', 'SAP and GST APIs', 'Siemens S7', 'Django', 'Flask', 'Next.js', 'Flutter', 'Electron']
+export const tech = ['Python', 'SQL', 'PostgreSQL', 'Azure Data Lake', 'Databricks', 'Kafka', 'Spark', 'LLMs, RAG, text-to-SQL', 'ONNX', 'Hugging Face', 'SAP and GST APIs', 'Siemens S7', 'Nagios', 'Django', 'Flask', 'Next.js', 'Flutter', 'Electron']
 
 // Flagship work, written as engagements: situation, what I did, result. The title carries the result,
 // so a closed card on a phone still shows a number. project = id in `projects` (for its screens).
