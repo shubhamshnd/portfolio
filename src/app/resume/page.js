@@ -15,13 +15,16 @@ export default function Resume() {
       </a>
       {/* Small on a phone, so a tap opens the PDF to zoom into. */}
       <a href="/shubham_resume.pdf" target="_blank" rel="noreferrer" className="mt-2 block">
-        <img
-          src="/shubham_resume.png"
-          alt="Résumé of Shubham Shinde. Opens the PDF, which has the same content as text."
-          width={1241}
-          height={1754}
-          className="w-full rounded-md shadow-[0_8px_30px_rgb(0_0_0/0.45)]"
-        />
+        {['/shubham_resume.png', '/shubham_resume-2.png'].map((src, i) => (
+          <img
+            key={src}
+            src={src}
+            alt={`Résumé of Shubham Shinde, page ${i + 1} of 2. Opens the PDF, which has the same content as text.`}
+            width={1240}
+            height={1754}
+            className="mb-4 w-full rounded-md shadow-[0_8px_30px_rgb(0_0_0/0.45)]"
+          />
+        ))}
       </a>
       <ResumeActions />
     </main>
