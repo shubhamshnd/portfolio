@@ -30,7 +30,7 @@ SUMMARY = (
 
 EXPERIENCE = [
     ('Deputy Manager, Digital Solutions', 'JSW Infrastructure, Navi Mumbai', 'Oct 2026 – Present', [
-        'Own PortBird, the in-house port ERP that runs vessel calls, barge and MBC operations, berth planning, services and invoicing at the Dharamtar dry bulk port and the JNPA liquid terminal. Since May 2026, lead a team of two who deliver its reports, modules, change requests (CRs) and support.',
+        'Own PortBird, the in-house port ERP that runs vessel calls, barge and MBC operations, berth planning, services and invoicing at the Dharamtar dry bulk port and the JNPA liquid terminal. Lead a team of two who deliver its reports, modules, change requests (CRs) and support.',
         'Managed SAP integrations for four port management systems, two of them also covering SAP to GST, plus outbound messages from SAP to each system, coordinating the application vendors with the SAP PI and FICO teams.',
         'Integrated invoicing with SAP and the GST e-invoice portal, so finance enters each invoice once.',
         'Built a live operations view of every JSW Infrastructure port: discharge, berths, cargo mix, delays, tides and barge fleet, defined the same way for each site.',
@@ -45,6 +45,7 @@ EXPERIENCE = [
         'Automated 90+ daily progress and MIS reports (50+ Dharamtar, 40+ JNPA) that were compiled by hand in Excel, using Python pipelines and removing about 7,500 hours of manual work a year (about 25 hours every working day).',
         'Moved 30+ paper processes onto one configurable Digital Logbook (EAV data model, approval workflows, RBAC), so every entry has an owner, a check and an approval trail; rolled it out to seven sites with a live Headcount Dashboard.',
         'Added Microsoft Entra ID sign-in and role-based access control to PortBird.',
+        'Began leading a team of two on PortBird in May 2026.',
         'Shipped an LLM assistant (retrieval and text-to-SQL) that answers cargo, equipment and delay questions in one step, with a chart and the SQL behind each number.',
         'Built a Monte Carlo throughput forecast: a P10–P90 range for year-end cargo and the odds of hitting target.',
         'Built a data acquisition API from PostgreSQL to Azure Data Lake landing zones feeding the Databricks medallion (bronze) layer, owning schema and data-quality checks.',

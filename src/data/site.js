@@ -48,13 +48,13 @@ export const experience = [
     role: 'Deputy Manager, Digital Solutions',
     when: 'Oct 2026 – now',
     org: 'JSW Infrastructure, Navi Mumbai',
-    text: 'Own the port ERP and the network-wide operations view, and since May 2026 lead a team of two who deliver PortBird\'s reports, modules, change requests and support. Managed SAP integrations for four port management systems, two of them also covering SAP to GST, with the application vendors and the SAP PI and FICO teams. Invoices post to SAP and the GST portal without re-entry. Now standardizing site process apps on OneNest, one platform with each site as a tenant and three apps so far: the team develops the modules and apps, and I manage user requirements, documentation and change requests. Also built photo evidence for container damage claims at the MCTPL gate, and set up Nagios with the site teams and IT heads for one view of about 35 servers.',
+    text: 'Own the port ERP and the network-wide operations view, and lead a team of two who deliver PortBird\'s reports, modules, change requests and support. Managed SAP integrations for four port management systems, two of them also covering SAP to GST, with the application vendors and the SAP PI and FICO teams. Invoices post to SAP and the GST portal without re-entry. Now standardizing site process apps on OneNest, one platform with each site as a tenant and three apps so far: the team develops the modules and apps, and I manage user requirements, documentation and change requests. Also built photo evidence for container damage claims at the MCTPL gate, and set up Nagios with the site teams and IT heads for one view of about 35 servers.',
   },
   {
     role: 'Assistant Manager, Digital Solutions Engineer',
     when: 'Aug 2024 – Oct 2026',
     org: 'JSW Infrastructure, Navi Mumbai',
-    text: 'Built PortBird for dry and liquid bulk, 90+ automated reports, and the Digital Logbook and Headcount platforms across seven sites.',
+    text: 'Built PortBird for dry and liquid bulk, 90+ automated reports, and the Digital Logbook and Headcount platforms across seven sites. Began leading a team of two on PortBird in May 2026.',
   },
   {
     role: 'Graduate Engineer Trainee',
