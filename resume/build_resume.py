@@ -23,8 +23,8 @@ CONTACT = ['Navi Mumbai, India (open to relocating)', '+91 9769872553', 'shubham
 SUMMARY = (
     'Digital transformation professional with 3+ years in port operations at JSW Infrastructure, '
     "India's second-largest private port operator. Ran the build-versus-buy case that replaced a licensed port system "
-    'with one built in-house (Rs. 5 crore, about $525K, saved), removed about 7,500 hours of manual reporting a year '
-    'and digitized 30+ processes across seven port sites. Work directly with unit heads, the CFO and the CEO, from business case and requirements through build, training and rollout. Lead a team of two and coordinate ERP vendors and SAP teams. Promoted twice in three years.'
+    'with one built in-house (Rs. 5 crore, about $525K, saved), removed about 7,500 hours of manual reporting a year at Dharamtar and JNPA, '
+    'and digitized 30+ processes across seven port sites. Work directly with unit heads, the CFO and the CEO, from business case and requirements through build, training and rollout. Lead a team of two and coordinate ERP vendors and SAP teams.'
 )
 
 EXPERIENCE = [

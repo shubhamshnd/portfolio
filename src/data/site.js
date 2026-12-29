@@ -9,7 +9,7 @@ export const profile = {
   // Hero: one line on what I do, one line of proof.
   lead: 'I map how operations really run, then build and roll out the fix.',
   summary:
-    'I ran the build-versus-buy case that replaced a licensed port system with one built in-house, automated 90+ reports and 30+ processes, and rolled them out across seven port sites. Promoted twice in three years. PGPM (MBA) at IIM Mumbai.',
+    'I ran the build-versus-buy case that replaced a licensed port system with one built in-house, automated 90+ reports at two ports, and digitized 30+ processes across seven port sites. PGPM (MBA) at IIM Mumbai.',
   // Above the fold: what I'm looking for, and where.
   openTo:
     'Open to digital transformation, process excellence and AI consulting roles, and to transformation roles at port, logistics and supply chain companies. Based in Mumbai, open to remote work and to relocating.',
@@ -42,7 +42,7 @@ export const profile = {
   ],
 }
 
-// Roles, newest first. The promotions are the point.
+// Roles, newest first. Trainee to Assistant Manager was a confirmation, not a promotion.
 export const experience = [
   {
     role: 'Deputy Manager, Digital Solutions',
