@@ -45,7 +45,6 @@ EXPERIENCE = [
         'Automated 90+ daily progress and MIS reports (50+ Dharamtar, 40+ JNPA) that were compiled by hand in Excel, using Python pipelines and removing about 7,500 hours of manual work a year (about 25 hours every working day).',
         'Moved 30+ paper processes onto one configurable Digital Logbook (EAV data model, approval workflows, RBAC), so every entry has an owner, a check and an approval trail; rolled it out to seven sites with a live Headcount Dashboard.',
         'Added Microsoft Entra ID sign-in and role-based access control to PortBird.',
-        'Began leading a team of two on PortBird in May 2026.',
         'Shipped an LLM assistant (retrieval and text-to-SQL) that answers cargo, equipment and delay questions in one step, with a chart and the SQL behind each number.',
         'Built a Monte Carlo throughput forecast: a P10–P90 range for year-end cargo and the odds of hitting target.',
         'Built a data acquisition API from PostgreSQL to Azure Data Lake landing zones feeding the Databricks medallion (bronze) layer, owning schema and data-quality checks.',

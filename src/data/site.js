@@ -54,7 +54,7 @@ export const experience = [
     role: 'Assistant Manager, Digital Solutions Engineer',
     when: 'Aug 2024 – Oct 2026',
     org: 'JSW Infrastructure, Navi Mumbai',
-    text: 'Built PortBird for dry and liquid bulk, 90+ automated reports, and the Digital Logbook and Headcount platforms across seven sites. Began leading a team of two on PortBird in May 2026.',
+    text: 'Built PortBird for dry and liquid bulk, 90+ automated reports, and the Digital Logbook and Headcount platforms across seven sites.',
   },
   {
     role: 'Graduate Engineer Trainee',
