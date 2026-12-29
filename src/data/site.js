@@ -48,7 +48,7 @@ export const experience = [
     role: 'Deputy Manager, Digital Solutions Engineer',
     when: 'Oct 2026 – now',
     org: 'JSW Infrastructure, Navi Mumbai',
-    text: 'Own the port ERP and the network-wide operations view. Built barge and MBC arrival prediction, so planners at Dharamtar set the berthing sequence before arrival.',
+    text: 'Own the port ERP and the network-wide operations view. Raised average berth occupancy at Dharamtar from 65% to 68.5%, worth 0.9 MTPA of additional cargo or about $1.35M in EBITDA, by predicting barge and MBC arrivals, integrating with the load port and bringing customers onto the same platform. Less unnecessary shifting also saved tug, barge and MBC diesel and cut mother-vessel demurrage.',
   },
   {
     role: 'Assistant Manager, Digital Solutions Engineer',
@@ -243,7 +243,7 @@ export const cases = [
     role: 'Business case, requirements, build and rollout',
     problem: "Operations, billing and reporting were split between a licensed port system, spreadsheets and separate posting to SAP and the GST portal. The product didn't follow how the port runs its barges and MBCs, and the port didn't own its data.",
     decision: 'Ran the build-versus-buy evaluation and made the case to build in-house. Wrote the requirements with operations, finance and IT, then built PortBird around the port\'s own vessel, barge and berth processes, with SAP and GST integrated so an invoice is entered once. Live at Dharamtar first, then rebuilt for the liquid terminal on the same core.',
-    impact: ['No licence or annual maintenance fee at either site', '90+ reports automated (50+ Dharamtar, 40+ JNPA)', 'About 7,500 hours of manual reporting removed a year', 'Invoices post to SAP without re-entry'],
+    impact: ['₹5 crore (about $525K) saved in licence cost, and ₹20 lakh (about $21K) a year in maintenance', '90+ reports automated (50+ Dharamtar, 40+ JNPA)', 'About 7,500 hours of manual reporting removed a year', 'Invoices post to SAP without re-entry'],
   },
   {
     project: 'digital-logbook',

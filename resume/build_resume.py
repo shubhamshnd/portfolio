@@ -24,42 +24,42 @@ CONTACT = ['Navi Mumbai', 'shubhamshindesunil.work@gmail.com', 'linkedin.com/in/
 SUMMARY = (
     'Digital transformation engineer with 3+ years in port operations at JSW Infrastructure, '
     "India's second-largest private port operator. Ran the build-versus-buy case that replaced a licensed port system "
-    'with one built in-house, removed about 7,500 hours of manual reporting a year, and moved 30+ paper processes onto '
-    'one platform across seven port sites. Works directly with unit heads, the CFO and the CEO. Promoted twice in three years.'
+    'with one built in-house (Rs. 5 crore, about $525K, saved), raised berth occupancy at Dharamtar from 65% to 68.5%, removed about 7,500 hours of manual reporting a year '
+    'and digitized 30+ processes across seven port sites. Works with unit heads, the CFO and CEO. Promoted twice in three years.'
 )
 
 EXPERIENCE = [
     ('Deputy Manager, Digital Solutions Engineer', 'JSW Infrastructure, Navi Mumbai', 'Oct 2026 – Present', [
         'Own PortBird, the in-house port ERP running the dry bulk port at Dharamtar and the JNPA liquid terminal.',
-        'Built barge and MBC arrival prediction for Dharamtar, so planners set berthing sequence and cargo priorities before arrival.',
+        'Raised average berth occupancy at Dharamtar from 65% to 68.5%, worth 0.9 MTPA of additional cargo or about $1.35M in EBITDA, using predictive arrival planning, load-port integration and one shared platform for customers and port planners.',
+        'Reduced unnecessary shifting of barges and MBCs, which saved tug, barge and MBC diesel, unloaded mother vessels faster and lowered their demurrage.',
         'Built a live operations view of every JSW Infrastructure port: discharge, berths, cargo mix, delays, tides and barges.',
     ]),
     ('Assistant Manager, Digital Solutions Engineer', 'JSW Infrastructure, Navi Mumbai', 'Aug 2024 – Oct 2026', [
-        'Ran the build-versus-buy evaluation and made the business case to replace a licensed port system with PortBird, with no licence or annual maintenance fee at either site. Live at Dharamtar first, then rebuilt for liquid bulk at JNPA.',
+        'Ran the build-versus-buy evaluation and made the business case to replace a licensed port system with PortBird, saving Rs. 5 crore (about $525K) in licence cost and Rs. 20 lakh (about $21K) a year in maintenance. Live at Dharamtar, then JNPA.',
         'Led requirements workshops, user training and rollout with operations, finance and HSE teams across three sites; wrote the BRDs, solution designs and rollout plans, and set priorities with unit heads, the CFO and the CEO.',
         'Automated 90+ daily progress and MIS reports (50+ Dharamtar, 40+ JNPA) that were compiled by hand in Excel, removing about 7,500 hours of manual work a year (about 25 hours every working day).',
         'Moved 30+ paper processes onto one configurable Digital Logbook, so every entry has an owner, a check and an approval trail; rolled it out to seven sites with a live Headcount Dashboard.',
         'Integrated invoicing with SAP and the GST e-invoice portal, so finance enters each invoice once.',
-        'Shipped an LLM assistant (retrieval and text-to-SQL) that answers cargo, equipment and delay questions in one step and shows the SQL behind each number.',
-        'Built a Monte Carlo throughput forecast: a P10–P90 range for year-end cargo and the odds of hitting target.',
-        'Built a data acquisition API from PostgreSQL to Azure Data Lake and Databricks, owning schema and data-quality checks, and energy monitoring from Siemens S7 PLCs through Kafka and Spark.',
+        'Shipped an LLM assistant (retrieval and text-to-SQL) that shows the SQL behind each answer, and a Monte Carlo forecast of year-end cargo (P10–P90).',
+        'Built a data acquisition API from PostgreSQL to Azure Data Lake and Databricks, and PLC energy monitoring on Kafka.',
     ]),
     ('Graduate Engineer Trainee', 'JSW Infrastructure (Dharamtar Port), Raigad', 'Aug 2023 – Aug 2024', [
         'Built a weighbridge management system for 500–800 truck transactions a month at Dharamtar and South West Port.',
-        'Replaced paper gate passes with online approvals, QR stickers and a mobile app for security; built camera-based speed checks (YOLO, ANPR) for port roads.',
+        'Replaced paper gate passes with online approvals, QR stickers and a mobile app; built camera-based speed checks (YOLO).',
         'Selected for the GET Excellence Program at MDI Gurgaon (2024).',
     ]),
 ]
 
 SKILLS = [
     ('Transformation and delivery', 'Business cases, build versus buy, process mapping, process automation, requirements and BRDs, stakeholder management, user training, multi-site rollout, data governance and RBAC'),
-    ('Ports and enterprise systems', 'Port ERP, berth planning, dry and liquid bulk, barge and MBC operations, SAP, GST e-invoicing, Siemens S7 PLC, Moxa'),
-    ('AI and analytics', 'LLMs, RAG, text-to-SQL, agentic AI, MCP, YOLO, ONNX, forecasting, Monte Carlo simulation, operations dashboards'),
+    ('Ports and enterprise systems', 'Port ERP, berth planning, dry and liquid bulk, barges and MBCs, SAP, GST e-invoicing, Siemens S7'),
+    ('AI and analytics', 'LLMs, RAG, text-to-SQL, agentic AI, MCP, YOLO, ONNX, forecasting, Monte Carlo simulation'),
     ('Data and engineering', 'Python, SQL, PostgreSQL, Pandas, ETL/ELT, REST APIs, Azure (Data Lake Storage, Entra ID), Databricks, Delta Lake, Kafka, Spark, Django, Flask, Next.js, Flutter, Git'),
 ]
 
 PROJECTS = [
-    ('SCAI (github.com/shubhamshnd/SCAI)', 'Supply-chain AI agent for procurement and logistics questions. Asks for missing details before it answers, and flags low confidence instead of guessing.'),
+    ('SCAI (github.com/shubhamshnd/SCAI)', 'Supply-chain AI agent that asks for missing details before it answers.'),
     ('ytmcp (pypi.org/project/ytmcp)', 'Published MCP server that gives AI assistants YouTube transcripts.'),
 ]
 
