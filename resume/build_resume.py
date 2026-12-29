@@ -48,7 +48,7 @@ EXPERIENCE = [
         'Built energy monitoring from Moxa gateways and Siemens S7 PLCs, streamed through Kafka and Spark into PostgreSQL and a live dashboard.',
     ]),
     ('Graduate Engineer Trainee', 'JSW Infrastructure (Dharamtar Port), Raigad', 'Aug 2023 – Aug 2024', [
-        'Built a weighbridge management system, reading weights over serial (PySerial), for 500–800 truck transactions a month at Dharamtar and South West Port.',
+        'Built a weighbridge management system, reading weights over serial (PySerial), for 500–800 truck transactions a month at two sites, Dharamtar (DPPL) and South West Port (SWPL), saving Rs. 10 lakh (about $10.5K).',
         'Replaced paper gate passes with online approvals, QR stickers and a Flutter app for security.',
         'Built camera-based speed checks for port roads: YOLO detects vehicles and an ANPR model on ONNX reads the plates.',
         'Selected for the GET Excellence Program at MDI Gurgaon (2024).',

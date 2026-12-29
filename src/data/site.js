@@ -60,7 +60,7 @@ export const experience = [
     role: 'Graduate Engineer Trainee',
     when: 'Aug 2023 – Aug 2024',
     org: 'JSW Dharamtar Port, Raigad',
-    text: 'Weighbridge integration for 500–800 truck transactions a month, QR gate passes, and YOLO speed checks on port roads. Selected for the GET Excellence Program at MDI Gurgaon.',
+    text: 'Weighbridge system for 500–800 truck transactions a month at Dharamtar and South West Port, saving ₹10 lakh (about $10.5K). QR gate passes, and YOLO speed checks on port roads. Selected for the GET Excellence Program at MDI Gurgaon.',
   },
 ]
 
