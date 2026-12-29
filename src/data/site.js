@@ -21,7 +21,7 @@ export const profile = {
     'PGPM (MBA), IIM Mumbai, weekend programme, 2026 – 2028',
   ],
   intro: [
-    "I joined JSW Infrastructure, India's second-largest private port operator, as a graduate engineer trainee in 2023. Most of my work starts the same way. I sit with shift in-charges, planners, finance and HSE, map how the process really runs, and find where the hours and the demurrage go. Then I write the business case and the requirements that operations, finance and IT sign off on, build the system, and roll it out site by site.",
+    "I joined JSW Infrastructure, India's second-largest private port operator, as a graduate engineer trainee in 2023. Most of my work starts the same way. I sit with shift in-charges, planners, finance and HSE, map how the process really runs, and find where the hours and the demurrage go. Then I write the business case and the requirements that operations, finance and IT sign off on, set priorities with unit heads, the CFO and the CEO, build the system, train the people who'll use it, and roll it out site by site.",
     "That's how a licensed port system was replaced. I ran the build-versus-buy evaluation, built PortBird in-house, and moved Dharamtar and then the JNPA liquid terminal onto it, with invoices posting to SAP and the GST portal without re-entry. Around it sit 90+ automated reports, a live view of every JSW port, and an AI assistant that answers operations questions and shows the SQL behind each number.",
     "I'm now doing my PGPM (MBA) at IIM Mumbai on weekends, with a capstone on AI for supply-chain decisions. I'd like my next role to do this work across more companies.",
   ],
@@ -48,7 +48,7 @@ export const experience = [
     role: 'Deputy Manager, Digital Solutions Engineer',
     when: 'Oct 2026 – now',
     org: 'JSW Infrastructure, Navi Mumbai',
-    text: 'Own the port ERP and the network-wide operations view. Barge and MBC arrival prediction for berth planning at Dharamtar.',
+    text: 'Own the port ERP and the network-wide operations view. Raised average berth occupancy at Dharamtar from 65% to 68.5%, worth 0.9 MTPA of additional cargo or about $1.35M in EBITDA, by predicting barge and MBC arrivals, integrating with the load port and bringing customers onto the same platform. Less unnecessary shifting also saved tug, barge and MBC diesel and cut mother-vessel demurrage.',
   },
   {
     role: 'Assistant Manager, Digital Solutions Engineer',
@@ -60,7 +60,7 @@ export const experience = [
     role: 'Graduate Engineer Trainee',
     when: 'Aug 2023 – Aug 2024',
     org: 'JSW Dharamtar Port, Raigad',
-    text: 'Weighbridge integration for 500–800 truck transactions a month, QR gate passes, and YOLO speed checks on port roads. Selected for the GET Excellence Program at MDI Gurgaon.',
+    text: 'Weighbridge system for 500–800 truck transactions a month at Dharamtar and South West Port, saving ₹10 lakh (about $10.5K) in licence, maintenance and other costs. QR gate passes, and YOLO speed checks on port roads. Selected for the GET Excellence Program at MDI Gurgaon.',
   },
 ]
 
@@ -68,7 +68,7 @@ export const experience = [
 export const sideProject = { text: 'Outside work, I made', label: 'LibreGuitar, a free guitar learning app', href: '/libreguitar' }
 
 // Where my systems run. Shown as one line under Experience.
-export const sites = ['JSW Dharamtar Port', 'JSW JNPA Liquid Terminal', 'JSW Jaigarh Port', 'JSW South West Port, Goa', 'JSW Mangalore Port', 'Keni', 'MCPL', 'MCTPL']
+export const sites = ['JSW Dharamtar Port', 'JSW JNPA Liquid Terminal', 'JSW Jaigarh Port', 'JSW South West Port, Goa', 'Keni', 'MCPL', 'MCTPL']
 
 // For hiring managers outside India: the practical questions, answered up front.
 export const abroad = [
@@ -228,7 +228,7 @@ export const projects = [
 ]
 
 // Capabilities beyond the code.
-export const capabilities = ['Requirements and BRDs', 'Process mapping', 'Build versus buy', 'Phased multi-site rollout', 'Data governance and RBAC']
+export const capabilities = ['Requirements and BRDs', 'Process mapping', 'Business cases and build versus buy', 'Stakeholder management', 'User training', 'Phased multi-site rollout', 'Data governance and RBAC']
 
 // Technology, only what the projects above actually use.
 export const tech = ['Python', 'SQL', 'PostgreSQL', 'Azure Data Lake', 'Databricks', 'Kafka', 'Spark', 'LLMs, RAG, text-to-SQL', 'YOLO', 'ONNX', 'Hugging Face', 'SAP and GST APIs', 'Siemens S7', 'Django', 'Flask', 'Next.js', 'Flutter', 'Electron']
@@ -243,7 +243,7 @@ export const cases = [
     role: 'Business case, requirements, build and rollout',
     problem: "Operations, billing and reporting were split between a licensed port system, spreadsheets and separate posting to SAP and the GST portal. The product didn't follow how the port runs its barges and MBCs, and the port didn't own its data.",
     decision: 'Ran the build-versus-buy evaluation and made the case to build in-house. Wrote the requirements with operations, finance and IT, then built PortBird around the port\'s own vessel, barge and berth processes, with SAP and GST integrated so an invoice is entered once. Live at Dharamtar first, then rebuilt for the liquid terminal on the same core.',
-    impact: ['No licence or annual maintenance fee at either site', '90+ reports automated (50+ Dharamtar, 40+ JNPA)', 'About 7,500 hours of manual reporting removed a year', 'Invoices post to SAP without re-entry'],
+    impact: ['₹5 crore (about $525K) saved in licence cost, and ₹20 lakh (about $21K) a year in maintenance across Dharamtar and JNPA', '90+ reports automated (50+ Dharamtar, 40+ JNPA)', 'About 7,500 hours of manual reporting removed a year', 'Invoices post to SAP without re-entry'],
   },
   {
     project: 'digital-logbook',
