@@ -2,7 +2,7 @@ import ResumeActions from '@/components/resume-actions'
 
 export const metadata = {
   title: 'Résumé · Shubham Shinde',
-  description: 'Résumé of Shubham Shinde: Digital Solutions Engineer, ports and logistics. Save it as PDF or Word, or send it by email or WhatsApp.',
+  description: 'Résumé of Shubham Shinde: digital transformation, ports and logistics. Save it as PDF or Word, or send it by email or WhatsApp.',
 }
 
 // The résumé as an image (embedded PDFs don't show on most Android phones), with save and share actions below.

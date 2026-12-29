@@ -54,7 +54,7 @@ Goal: a port or terminal role abroad (UAE, Saudi Arabia, Qatar, Oman, Singapore,
 ## Brand Commitments
 
 - **Voice: human copy.** Plain, factual, first person, with contractions. Short sentences with concrete specifics and plain verbs (built, replaced, moved). No AI-marketing taglines, puns, em-dash triplets, marketing intros under headings, or "let's talk" closers. The About section covers who he is and how he works; project specifics belong in Journey and Work.
-- Name: Shubham Shinde. Title: "Digital Solutions Engineer · Ports & Logistics".
+- Name: Shubham Shinde. Job title: "Deputy Manager, Digital Solutions Engineer". Headline on the site and the résumé: digital transformation, ports and operations (résumé brought in line Dec 29).
 
 ## Evidence on Hand
 

@@ -21,7 +21,7 @@ export const profile = {
     'PGPM (MBA), IIM Mumbai, weekend programme, 2026 – 2028',
   ],
   intro: [
-    "I joined JSW Infrastructure, India's second-largest private port operator, as a graduate engineer trainee in 2023. Most of my work starts the same way. I sit with shift in-charges, planners, finance and HSE, map how the process really runs, and find where the hours and the demurrage go. Then I write the business case and the requirements that operations, finance and IT sign off on, build the system, and roll it out site by site.",
+    "I joined JSW Infrastructure, India's second-largest private port operator, as a graduate engineer trainee in 2023. Most of my work starts the same way. I sit with shift in-charges, planners, finance and HSE, map how the process really runs, and find where the hours and the demurrage go. Then I write the business case and the requirements that operations, finance and IT sign off on, set priorities with unit heads, the CFO and the CEO, build the system, train the people who'll use it, and roll it out site by site.",
     "That's how a licensed port system was replaced. I ran the build-versus-buy evaluation, built PortBird in-house, and moved Dharamtar and then the JNPA liquid terminal onto it, with invoices posting to SAP and the GST portal without re-entry. Around it sit 90+ automated reports, a live view of every JSW port, and an AI assistant that answers operations questions and shows the SQL behind each number.",
     "I'm now doing my PGPM (MBA) at IIM Mumbai on weekends, with a capstone on AI for supply-chain decisions. I'd like my next role to do this work across more companies.",
   ],
@@ -48,7 +48,7 @@ export const experience = [
     role: 'Deputy Manager, Digital Solutions Engineer',
     when: 'Oct 2026 – now',
     org: 'JSW Infrastructure, Navi Mumbai',
-    text: 'Own the port ERP and the network-wide operations view. Barge and MBC arrival prediction for berth planning at Dharamtar.',
+    text: 'Own the port ERP and the network-wide operations view. Built barge and MBC arrival prediction, so planners at Dharamtar set the berthing sequence before arrival.',
   },
   {
     role: 'Assistant Manager, Digital Solutions Engineer',
@@ -68,7 +68,7 @@ export const experience = [
 export const sideProject = { text: 'Outside work, I made', label: 'LibreGuitar, a free guitar learning app', href: '/libreguitar' }
 
 // Where my systems run. Shown as one line under Experience.
-export const sites = ['JSW Dharamtar Port', 'JSW JNPA Liquid Terminal', 'JSW Jaigarh Port', 'JSW South West Port, Goa', 'JSW Mangalore Port', 'Keni', 'MCPL', 'MCTPL']
+export const sites = ['JSW Dharamtar Port', 'JSW JNPA Liquid Terminal', 'JSW Jaigarh Port', 'JSW South West Port, Goa', 'Keni', 'MCPL', 'MCTPL']
 
 // For hiring managers outside India: the practical questions, answered up front.
 export const abroad = [
@@ -228,7 +228,7 @@ export const projects = [
 ]
 
 // Capabilities beyond the code.
-export const capabilities = ['Requirements and BRDs', 'Process mapping', 'Build versus buy', 'Phased multi-site rollout', 'Data governance and RBAC']
+export const capabilities = ['Requirements and BRDs', 'Process mapping', 'Business cases and build versus buy', 'Stakeholder management', 'User training', 'Phased multi-site rollout', 'Data governance and RBAC']
 
 // Technology, only what the projects above actually use.
 export const tech = ['Python', 'SQL', 'PostgreSQL', 'Azure Data Lake', 'Databricks', 'Kafka', 'Spark', 'LLMs, RAG, text-to-SQL', 'YOLO', 'ONNX', 'Hugging Face', 'SAP and GST APIs', 'Siemens S7', 'Django', 'Flask', 'Next.js', 'Flutter', 'Electron']
