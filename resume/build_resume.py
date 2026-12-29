@@ -21,18 +21,18 @@ TITLE = 'Digital Transformation | Ports, Logistics & Supply Chain | Process Auto
 CONTACT = ['Navi Mumbai, India (open to relocating)', '+91 9769872553', 'shubhamshindesunil.work@gmail.com', 'linkedin.com/in/shubham-shnd', 'github.com/shubhamshnd', 'shubhamshnd.in']
 
 SUMMARY = (
-    'Leads digital transformation in port operations, with 3+ years at JSW Infrastructure, '
+    'Digital transformation professional with 3+ years in port operations at JSW Infrastructure, '
     "India's second-largest private port operator. Ran the build-versus-buy case that replaced a licensed port system "
     'with one built in-house (Rs. 5 crore, about $525K, saved), raised berth occupancy at Dharamtar from 63% in 2025 to 68.5% in 2026, removed about 7,500 hours of manual reporting a year '
-    'and digitized 30+ processes across seven port sites. Works directly with unit heads, the CFO and the CEO, from business case and requirements through build, training and rollout. Leads a team of two and coordinates ERP vendors and SAP teams. Promoted twice in three years.'
+    'and digitized 30+ processes across seven port sites. Work directly with unit heads, the CFO and the CEO, from business case and requirements through build, training and rollout. Lead a team of two and coordinate ERP vendors and SAP teams. Promoted twice in three years.'
 )
 
 EXPERIENCE = [
     ('Deputy Manager, Digital Solutions', 'JSW Infrastructure, Navi Mumbai', 'Oct 2026 – Present', [
-        'Own PortBird, the in-house port ERP that runs vessel calls, barge and MBC operations, berth planning, services and invoicing at the Dharamtar dry bulk port and the JNPA liquid terminal. Lead a team of two on its reports and support.',
+        'Own PortBird, the in-house port ERP that runs vessel calls, barge and MBC operations, berth planning, services and invoicing at the Dharamtar dry bulk port and the JNPA liquid terminal. Lead a team of two who deliver its reports, modules, change requests (CRs) and support.',
         'Raised Dharamtar\'s 2026 average berth occupancy to 68.5%, from 65% before the August 2026 go-live and 63% in 2025, worth 0.9 MTPA of additional cargo or about $1.35M in EBITDA, using predictive arrival planning, load-port integration and one shared platform for customers and port planners. Less unnecessary barge and MBC shifting also cut diesel use and mother-vessel demurrage.',
         'Built a live operations view of every JSW Infrastructure port: discharge, berths, cargo mix, delays, tides and barge fleet, defined the same way for each site.',
-        'Standardizing site process apps on OneNest, a multi-tenant platform built with two other developers: each site is a tenant, with access by site and user and a configurable approval hierarchy, replacing siloed systems and separate deployments at each site.',
+        'Standardizing site process apps on OneNest, a multi-tenant platform that replaces siloed systems and separate deployments: each site is a tenant, with access by site and user and a configurable approval hierarchy. Manage user requirements, documentation and change requests while the team develops the modules and apps.',
         'Built container damage detection at the MCTPL gate: ONNX models read RTSP camera streams, detect each container and store timestamped images from every angle.',
         'Implemented Nagios for one central view of servers across sites, coordinating with each site team and the IT heads.',
     ]),
@@ -47,7 +47,8 @@ EXPERIENCE = [
         'Shipped an LLM assistant (retrieval and text-to-SQL) that answers cargo, equipment and delay questions in one step, with a chart and the SQL behind each number.',
         'Built a Monte Carlo throughput forecast: a P10–P90 range for year-end cargo and the odds of hitting target.',
         'Built a data acquisition API from PostgreSQL to Azure Data Lake landing zones feeding the Databricks medallion (bronze) layer, owning schema and data-quality checks.',
-        'Built energy monitoring from Moxa gateways and Siemens S7 PLCs, streamed through Kafka and Spark into PostgreSQL and a live dashboard.',
+        'Built energy monitoring for the Mangalore coal and container terminals: meters read through Moxa gateways and streamed through Kafka and Spark into PostgreSQL and a live dashboard.',
+        'Built energy monitoring at Jaigarh, reading data straight from Siemens S7 PLCs.',
     ]),
     ('Graduate Engineer Trainee', 'JSW Infrastructure (Dharamtar Port), Raigad', 'Aug 2023 – Aug 2024', [
         'Built a weighbridge management system, reading weights over serial (PySerial), for 500–800 truck transactions a month at two sites, Dharamtar and South West Port, saving Rs. 10 lakh (about $10.5K) in licence, AMC and other costs.',

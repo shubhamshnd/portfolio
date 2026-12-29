@@ -63,7 +63,7 @@ Goal: a port or terminal role abroad (UAE, Saudi Arabia, Qatar, Oman, Singapore,
   - SAP and GST integration
   - automated reports and RAG-based reporting
   - centralized and per-port operations dashboards
-  - Siemens and Moxa energy monitoring
+  - energy monitoring, two separate systems: Mangalore coal and container terminals (Moxa, Kafka, Spark) and Jaigarh (Siemens S7)
   - weighbridge and gatepass systems
   - digital logbook, smart canteen and headcount dashboard
 - **Headline numbers he has confirmed:**
@@ -72,8 +72,8 @@ Goal: a port or terminal role abroad (UAE, Saudi Arabia, Qatar, Oman, Singapore,
   - 7 sites running his systems
   - 7,500 hours of manual work removed a year
   - 90+ reports automated
-- **Team and vendors (confirmed by Shubham, Dec 29, 2026):** leads a team of two on PortBird reports and support; managed SAP integrations for four port management systems (two also SAP to GST, plus outbound messages from SAP to each) with the application vendors and the SAP PI and FICO teams.
-- **Also confirmed Dec 29, 2026:** OneNest (first draft was called Docket; in progress, built with two other developers), container damage detection at the MCTPL gate (ONNX, RTSP; replaces the road speed checks on the site and résumé), and Nagios monitoring of servers across sites.
+- **Team and vendors (confirmed by Shubham, Dec 29, 2026):** leads a team of two who deliver PortBird's reports, modules, change requests and support; managed SAP integrations for four port management systems (two also SAP to GST, plus outbound messages from SAP to each) with the application vendors and the SAP PI and FICO teams.
+- **Also confirmed Dec 29, 2026:** OneNest (first draft was called Docket; in progress; the team develops the modules and apps, Shubham manages user requirements, documentation and change requests), container damage detection at the MCTPL gate (ONNX, RTSP; replaces the road speed checks on the site and résumé), and Nagios monitoring of servers across sites.
 - **Five case studies** (in `site.js`):
   - replacing a licensed system with one built in-house
   - one live view across every site
