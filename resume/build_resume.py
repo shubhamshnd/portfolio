@@ -18,19 +18,18 @@ from docx.shared import Pt, Inches, RGBColor
 
 NAME = 'Shubham Shinde'
 TITLE = 'Digital Transformation | Ports, Logistics & Supply Chain | Process Automation & Applied AI'
-CONTACT = ['Navi Mumbai, India (open to relocating)', '+91 9769872553', 'shubhamshindesunil.work@gmail.com', 'linkedin.com/in/shubham-shnd', 'github.com/shubhamshnd', 'shubhamshnd.in']
+CONTACT = ['Navi Mumbai, India (open to relocating)', '+91 9769872553', 'shubhamshindesunil.work@gmail.com', 'https://www.linkedin.com/in/shubham-shnd', 'https://github.com/shubhamshnd', 'https://www.shubhamshnd.in']
 
 SUMMARY = (
     'Digital transformation professional with 3+ years in port operations at JSW Infrastructure, '
     "India's second-largest private port operator. Ran the build-versus-buy case that replaced a licensed port system "
-    'with one built in-house (Rs. 5 crore, about $525K, saved), raised berth occupancy at Dharamtar from 65% to 68.5%, removed about 7,500 hours of manual reporting a year '
+    'with one built in-house (Rs. 5 crore, about $525K, saved), removed about 7,500 hours of manual reporting a year '
     'and digitized 30+ processes across seven port sites. Work directly with unit heads, the CFO and the CEO, from business case and requirements through build, training and rollout. Lead a team of two and coordinate ERP vendors and SAP teams. Promoted twice in three years.'
 )
 
 EXPERIENCE = [
     ('Deputy Manager, Digital Solutions', 'JSW Infrastructure, Navi Mumbai', 'Oct 2026 – Present', [
         'Own PortBird, the in-house port ERP that runs vessel calls, barge and MBC operations, berth planning, services and invoicing at the Dharamtar dry bulk port and the JNPA liquid terminal. Since May 2026, lead a team of two who deliver its reports, modules, change requests (CRs) and support.',
-        'Raised Dharamtar\'s average berth occupancy for 2026 from 65% before the August go-live to 68.5%. The additional cargo actually handled was 0.9 MTPA, or about $1.35M in EBITDA. Used predictive arrival planning, load-port integration and one shared platform for customers and port planners. Less unnecessary barge and MBC shifting also cut diesel use and mother-vessel demurrage.',
         'Managed SAP integrations for four port management systems, two of them also covering SAP to GST, plus outbound messages from SAP to each system, coordinating the application vendors with the SAP PI and FICO teams.',
         'Integrated invoicing with SAP and the GST e-invoice portal, so finance enters each invoice once.',
         'Built a live operations view of every JSW Infrastructure port: discharge, berths, cargo mix, delays, tides and barge fleet, defined the same way for each site.',
@@ -68,13 +67,13 @@ SKILLS = [
 ]
 
 PROJECTS = [
-    ('SCAI (github.com/shubhamshnd/SCAI)', 'Supply-chain AI agent for procurement and logistics questions, built with LangGraph, pgvector and FastAPI. Asks for missing details before it answers, and flags low confidence instead of guessing.'),
-    ('ytmcp (pypi.org/project/ytmcp)', 'MCP server published on PyPI that gives AI assistants timestamped YouTube transcripts.'),
-    ('LibreGuitar (github.com/shubhamshnd/libreguitar)', 'Free, open-source (MIT) guitar-learning app for Mac, Windows and Android that listens through the microphone and checks each chord.'),
+    ('SCAI (https://github.com/shubhamshnd/SCAI)', 'Supply-chain AI agent for procurement and logistics questions, built with LangGraph, pgvector and FastAPI. Asks for missing details before it answers, and flags low confidence instead of guessing.'),
+    ('ytmcp (https://pypi.org/project/ytmcp)', 'MCP server published on PyPI that gives AI assistants timestamped YouTube transcripts.'),
+    ('LibreGuitar (https://github.com/shubhamshnd/libreguitar)', 'Free, open-source (MIT) guitar-learning app for Mac, Windows and Android that listens through the microphone and checks each chord.'),
 ]
 
 EDUCATION = [
-    ('PGPM (MBA), IIM Mumbai, weekend programme', 'Jul 2026 – Jul 2028 (expected)',
+    ('PGPM (MBA), IIM Mumbai, two-year weekend programme', 'Jul 2026 – Present',
      'Capstone: agentic AI for supply-chain decision support with a RAG pipeline over enterprise data.'),
     ('B.E. Computer Engineering, Ramrao Adik Institute of Technology, Navi Mumbai', '2019 – 2023',
      'CGPA 8.1. Grand Finalist, Smart India Hackathon 2023.'),
