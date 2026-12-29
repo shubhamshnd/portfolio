@@ -23,27 +23,28 @@ CONTACT = ['Navi Mumbai, India (open to relocating)', '+91 9769872553', 'shubham
 SUMMARY = (
     'Digital transformation professional with 3+ years in port operations at JSW Infrastructure, '
     "India's second-largest private port operator. Ran the build-versus-buy case that replaced a licensed port system "
-    'with one built in-house (Rs. 5 crore, about $525K, saved), raised berth occupancy at Dharamtar from 63% in 2025 to 68.5% in 2026, removed about 7,500 hours of manual reporting a year '
+    'with one built in-house (Rs. 5 crore, about $525K, saved), raised berth occupancy at Dharamtar from 65% to 68.5%, removed about 7,500 hours of manual reporting a year '
     'and digitized 30+ processes across seven port sites. Work directly with unit heads, the CFO and the CEO, from business case and requirements through build, training and rollout. Lead a team of two and coordinate ERP vendors and SAP teams. Promoted twice in three years.'
 )
 
 EXPERIENCE = [
     ('Deputy Manager, Digital Solutions', 'JSW Infrastructure, Navi Mumbai', 'Oct 2026 – Present', [
-        'Own PortBird, the in-house port ERP that runs vessel calls, barge and MBC operations, berth planning, services and invoicing at the Dharamtar dry bulk port and the JNPA liquid terminal. Lead a team of two who deliver its reports, modules, change requests (CRs) and support.',
-        'Raised Dharamtar\'s 2026 average berth occupancy to 68.5%, from 65% before the August 2026 go-live and 63% in 2025, worth 0.9 MTPA of additional cargo or about $1.35M in EBITDA, using predictive arrival planning, load-port integration and one shared platform for customers and port planners. Less unnecessary barge and MBC shifting also cut diesel use and mother-vessel demurrage.',
+        'Own PortBird, the in-house port ERP that runs vessel calls, barge and MBC operations, berth planning, services and invoicing at the Dharamtar dry bulk port and the JNPA liquid terminal. Since May 2026, lead a team of two who deliver its reports, modules, change requests (CRs) and support.',
+        'Raised Dharamtar\'s average berth occupancy for 2026 from 65% before the August go-live to 68.5%. The additional cargo actually handled was 0.9 MTPA, or about $1.35M in EBITDA. Used predictive arrival planning, load-port integration and one shared platform for customers and port planners. Less unnecessary barge and MBC shifting also cut diesel use and mother-vessel demurrage.',
+        'Managed SAP integrations for four port management systems, two of them also covering SAP to GST, plus outbound messages from SAP to each system, coordinating the application vendors with the SAP PI and FICO teams.',
+        'Integrated invoicing with SAP and the GST e-invoice portal, so finance enters each invoice once.',
         'Built a live operations view of every JSW Infrastructure port: discharge, berths, cargo mix, delays, tides and barge fleet, defined the same way for each site.',
-        'Standardizing site process apps on OneNest, a multi-tenant platform that replaces siloed systems and separate deployments: each site is a tenant, with access by site and user and a configurable approval hierarchy. Manage user requirements, documentation and change requests while the team develops the modules and apps.',
-        'Built container damage detection at the MCTPL gate: ONNX models read RTSP camera streams, detect each container and store timestamped images from every angle.',
-        'Implemented Nagios for one central view of servers across sites, coordinating with each site team and the IT heads.',
+        'Standardizing site process apps on OneNest, a multi-tenant platform with three apps so far that replaces siloed systems and separate deployments: each site is a tenant, with access by site and user and a configurable approval hierarchy. Manage user requirements, documentation and change requests while the team develops the modules and apps. Next: single sign-on for site-specific apps that cannot be hosted centrally.',
+        'Built photo evidence for container damage claims at the MCTPL gate: ONNX models detect each container on RTSP camera streams and store timestamped images from every angle, so staff can email them from the app when an agent complains.',
+        'Implemented Nagios for one central view of about 35 servers across sites, with more being added, coordinating with each site team and the IT heads.',
     ]),
     ('Assistant Manager, Digital Solutions Engineer', 'JSW Infrastructure, Navi Mumbai', 'Aug 2024 – Oct 2026', [
         'Ran the build-versus-buy evaluation and made the business case to replace a licensed port system with PortBird, saving Rs. 5 crore (about $525K) in licence cost and Rs. 20 lakh (about $21K) a year in maintenance across Dharamtar and JNPA.',
         'Led requirements workshops, user training and rollout with operations, finance and HSE teams across three sites; wrote the BRDs, solution designs and rollout plans, and set priorities with unit heads, the CFO and the CEO.',
-        'Managed SAP integrations for four port management systems, two of them also covering SAP to GST, plus outbound messages from SAP to each system, coordinating the application vendors with the SAP PI and FICO teams.',
         'Rebuilt PortBird for liquid bulk at JNPA: multi-parcel tanker calls, pipeline and tank-farm allocation, drag-and-drop berth planning, hourly pumping logs, NOR and laytime.',
         'Automated 90+ daily progress and MIS reports (50+ Dharamtar, 40+ JNPA) that were compiled by hand in Excel, using Python pipelines and removing about 7,500 hours of manual work a year (about 25 hours every working day).',
         'Moved 30+ paper processes onto one configurable Digital Logbook (EAV data model, approval workflows, RBAC), so every entry has an owner, a check and an approval trail; rolled it out to seven sites with a live Headcount Dashboard.',
-        'Integrated invoicing with SAP and the GST e-invoice portal, so finance enters each invoice once; added Microsoft Entra ID sign-in and role-based access control.',
+        'Added Microsoft Entra ID sign-in and role-based access control to PortBird.',
         'Shipped an LLM assistant (retrieval and text-to-SQL) that answers cargo, equipment and delay questions in one step, with a chart and the SQL behind each number.',
         'Built a Monte Carlo throughput forecast: a P10–P90 range for year-end cargo and the odds of hitting target.',
         'Built a data acquisition API from PostgreSQL to Azure Data Lake landing zones feeding the Databricks medallion (bronze) layer, owning schema and data-quality checks.',
